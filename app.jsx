@@ -1,4 +1,136 @@
-const { useState, useEffect } = React;
+const { useState, useEffect, useRef } = React;
+
+/* ── Inline icons ── */
+const Icon = {
+  Leaf: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" {...p}>
+      <path d="M12 2C7 2 4 5 4 10c0 6 4 11 8 12 4-1 8-6 8-12 0-5-3-8-8-8Z"/>
+      <path d="M12 2v20M12 8c-2 1-3 3-3 5M12 8c2 1 3 3 3 5"/>
+    </svg>
+  ),
+  Drop: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" {...p}>
+      <path d="M12 3s-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13Z"/>
+      <path d="M9 14a3 3 0 0 0 3 3"/>
+    </svg>
+  ),
+  Sparkle: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" {...p}>
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>
+    </svg>
+  ),
+  Shield: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" {...p}>
+      <path d="M12 2 4 5v6c0 5 3 9 8 11 5-2 8-6 8-11V5l-8-3Z"/>
+      <path d="m9 12 2 2 4-4"/>
+    </svg>
+  ),
+  Heart: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" {...p}>
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8Z"/>
+    </svg>
+  ),
+  Users: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" {...p}>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>
+    </svg>
+  ),
+  Phone: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" {...p}>
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1A19.5 19.5 0 0 1 3.3 9.3 19.8 19.8 0 0 1 .3 4.6 2 2 0 0 1 2.2 2.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L6.9 10a16 16 0 0 0 6.3 6.3l.6-.6a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.3 3Z"/>
+    </svg>
+  ),
+  Pin: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" {...p}>
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </svg>
+  ),
+  Clock: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" {...p}>
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 6v6l4 2"/>
+    </svg>
+  ),
+  Cart: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" {...p}>
+      <circle cx="9" cy="21" r="1"/>
+      <circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+    </svg>
+  ),
+  Arrow: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" {...p}>
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </svg>
+  ),
+  Check: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" {...p}>
+      <path d="m4 12 5 5 11-11"/>
+    </svg>
+  ),
+  Instagram: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...p}>
+      <rect x="2" y="2" width="20" height="20" rx="5"/>
+      <path d="M16 11.4a4 4 0 1 1-7.9 1.2 4 4 0 0 1 7.9-1.2ZM17.5 6.5h.01"/>
+    </svg>
+  ),
+  Facebook: (p) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...p}>
+      <path d="M22 12c0-5.5-4.5-10-10-10S2 6.5 2 12c0 5 3.7 9.1 8.4 9.9V15h-2.5v-3h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.5 3h-2.4v6.9c4.8-.8 8.5-4.9 8.5-9.9Z"/>
+    </svg>
+  ),
+  YouTube: (p) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...p}>
+      <path d="M23.5 7.1s-.2-1.6-.9-2.3c-.9-.9-1.8-.9-2.3-1C16.9 3.5 12 3.5 12 3.5s-4.9 0-8.3.3c-.5 0-1.4.1-2.3 1-.7.7-.9 2.3-.9 2.3S.3 9 .3 10.9v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.2 7.6.2s4.9 0 8.3-.3c.5 0 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8v-1.8c0-1.9-.2-3.8-.2-3.8ZM9.6 14.7V8.3l6.3 3.2-6.3 3.2Z"/>
+    </svg>
+  ),
+  Lock: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...p}>
+      <rect x="3" y="11" width="18" height="11" rx="2"/>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+  ),
+  Truck: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...p}>
+      <rect x="1" y="3" width="15" height="13"/>
+      <path d="M16 8h4l3 3v5h-7"/>
+      <circle cx="5.5" cy="18.5" r="2.5"/>
+      <circle cx="18.5" cy="18.5" r="2.5"/>
+    </svg>
+  ),
+  Refresh: (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...p}>
+      <path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>
+    </svg>
+  ),
+};
+
+const SOCIALS = {
+  instagram: "https://www.instagram.com/divineleaf.in?igsh=MTJqdWp3bWZtZHFqNA==",
+  facebook: "https://www.facebook.com/share/18poqZvnJu/",
+  youtube: "https://youtube.com/@divineleafnaturals?si=YXgXUp7G-gykDYjz",
+};
+
+function useReveal() {
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal, .reveal-stagger").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
 
 function App() {
   const tweakResult = useTweaks(TWEAK_DEFAULTS);
@@ -14,15 +146,9 @@ function App() {
   const rzKey = tweaks.razorpayKey ?? "";
 
   const [cart, setCart] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("dl_cart") || "[]");
-    } catch {
-      return [];
-    }
+    try { return JSON.parse(localStorage.getItem("dl_cart") || "[]"); } catch { return []; }
   });
-  useEffect(() => {
-    localStorage.setItem("dl_cart", JSON.stringify(cart));
-  }, [cart]);
+  useEffect(() => { localStorage.setItem("dl_cart", JSON.stringify(cart)); }, [cart]);
 
   const [qty, setQty] = useState(1);
   const [cartOpen, setCartOpen] = useState(false);
@@ -31,164 +157,136 @@ function App() {
   const [toast, setToast] = useState({ show: false, msg: "" });
   const [activeThumb, setActiveThumb] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    return () => { document.body.style.overflow = ""; };
   }, [mobileMenuOpen]);
+
+  useReveal();
 
   const totalCartQty = cart.reduce((s, i) => s + i.qty, 0);
 
   const productImages = [
     "uploads/Screenshot 2026-05-01 at 5.03.28 PM.png",
     "uploads/WhatsApp Image 2026-05-01 at 2.53.07 PM (2).jpeg",
+    "uploads/WhatsApp Image 2026-05-01 at 2.53.07 PM (1).jpeg",
+    "uploads/WhatsApp Image 2026-05-01 at 2.53.08 PM.jpeg",
   ];
 
-  function showToast(msg) {
+  const showToast = (msg) => {
     setToast({ show: true, msg });
     setTimeout(() => setToast((t) => ({ ...t, show: false })), 3000);
-  }
+  };
 
-  function addToCart() {
+  const addToCart = () => {
     setCart((c) => {
-      const existing = c.findIndex((i) => i.id === "henna-100g");
-      if (existing >= 0) {
-        const n = [...c];
-        n[existing] = { ...n[existing], qty: n[existing].qty + qty };
-        return n;
+      const idx = c.findIndex((i) => i.id === "henna-100g");
+      if (idx >= 0) {
+        const n = [...c]; n[idx] = { ...n[idx], qty: n[idx].qty + qty }; return n;
       }
       return [...c, { id: "henna-100g", qty }];
     });
-    showToast("Added ×" + qty + " to cart!");
+    showToast(`Added ×${qty} Golden Henna to cart`);
     setCartOpen(true);
-  }
+  };
 
-  function updateQty(idx, newQty) {
-    if (newQty < 1) {
-      removeItem(idx);
-      return;
-    }
-    setCart((c) => {
-      const n = [...c];
-      n[idx] = { ...n[idx], qty: newQty };
-      return n;
-    });
-  }
-  function removeItem(idx) {
-    setCart((c) => c.filter((_, i) => i !== idx));
-  }
+  const updateQty = (idx, newQty) => {
+    if (newQty < 1) { removeItem(idx); return; }
+    setCart((c) => { const n = [...c]; n[idx] = { ...n[idx], qty: newQty }; return n; });
+  };
+  const removeItem = (idx) => setCart((c) => c.filter((_, i) => i !== idx));
 
-  function handleCheckout(totals) {
-    setRzTotals(totals);
-    setCartOpen(false);
-    setRzOpen(true);
-  }
-  function handleSuccess() {
-    setCart([]);
-    setRzOpen(false);
-  }
+  const handleCheckout = (totals) => { setRzTotals(totals); setCartOpen(false); setRzOpen(true); };
+  const handleSuccess = () => { setCart([]); setRzOpen(false); };
 
-  function buyNow() {
+  const buyNow = () => {
     const subtotal = price * qty;
     const shipping = subtotal >= SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
     setCart([{ id: "henna-100g", qty }]);
     setRzTotals({ subtotal, shipping, total: subtotal + shipping });
     setRzOpen(true);
-  }
+  };
+
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+  const PROMISE_FEATURES = [
+    { icon: <Icon.Leaf />, name: "100% Organic", desc: "Sourced from certified organic farms in India. Pure botanical purity, nothing artificial — ever." },
+    { icon: <Icon.Shield />, name: "Chemical Free", desc: "Zero ammonia, zero peroxide, zero parabens. Just pure plant goodness for your hair." },
+    { icon: <Icon.Drop />, name: "Natural Golden-Brown Tint", desc: "A warm, sun-kissed tone that flatters every complexion and deepens with every use." },
+    { icon: <Icon.Sparkle />, name: "Rich in Nutrients", desc: "Loaded with proteins, tannins, and antioxidants that nourish hair from root to tip." },
+    { icon: <Icon.Heart />, name: "Conditions & Strengthens", desc: "Deep-conditions the cortex, reduces breakage and builds resilience over time." },
+    { icon: <Icon.Users />, name: "Suitable for All Hair Types", desc: "Gentle enough for thin hair, powerful enough for thick, coarse or color-treated strands." },
+  ];
 
   return (
     <>
       <header role="banner">
         <div className="announce" role="region" aria-label="Site announcements">
           <div className="announce-track" aria-hidden="false">
-            &nbsp;&nbsp;&nbsp;🌿 Free Delivery on orders above ₹499
-            &nbsp;·&nbsp; 100% Natural &amp; Chemical Free &nbsp;·&nbsp; Trusted
-            by 10,000+ customers &nbsp;·&nbsp; 30-day satisfaction guarantee
-            &nbsp;·&nbsp; &nbsp;&nbsp;&nbsp;🌿 Free Delivery on orders above
-            ₹499 &nbsp;·&nbsp; 100% Natural &amp; Chemical Free &nbsp;·&nbsp;
-            Trusted by 10,000+ customers &nbsp;·&nbsp; 30-day satisfaction
-            guarantee &nbsp;·&nbsp;
+            <span>🌿 Introducing Organic Golden Henna — first time in India</span>
+            <span className="dot">✦</span>
+            <span>Free delivery on orders above ₹499</span>
+            <span className="dot">✦</span>
+            <span>100% natural · chemical free</span>
+            <span className="dot">✦</span>
+            <span>Follow @divineleaf.in</span>
+            <span className="dot">✦</span>
+            <span>30-day satisfaction guarantee</span>
+            <span className="dot">✦</span>
+            <span>🌿 Introducing Organic Golden Henna — first time in India</span>
+            <span className="dot">✦</span>
+            <span>Free delivery on orders above ₹499</span>
+            <span className="dot">✦</span>
+            <span>100% natural · chemical free</span>
+            <span className="dot">✦</span>
+            <span>Follow @divineleaf.in</span>
+            <span className="dot">✦</span>
+            <span>30-day satisfaction guarantee</span>
+            <span className="dot">✦</span>
           </div>
         </div>
 
         <nav aria-label="Primary navigation">
-          <div className="nav-logo">
-            <div className="nav-logo-main">Divine Leaf</div>
-            <div className="nav-logo-sub">Organic Henna</div>
-          </div>
-          <ul className="nav-links" role="menubar">
-            <li role="none">
-              <a role="menuitem" href="#product">
-                Shop
-              </a>
-            </li>
-            <li role="none">
-              <a role="menuitem" href="#about">
-                About
-              </a>
-            </li>
-            <li role="none">
-              <a role="menuitem" href="#how-to">
-                How To Use
-              </a>
-            </li>
-            <li role="none">
-              <a role="menuitem" href="#reviews">
-                Reviews
-              </a>
-            </li>
-            <li role="none">
-              <a role="menuitem" href="#contact">
-                Contact
-              </a>
-            </li>
-          </ul>
-          <div className="nav-right">
-            <a
-              className="nav-phone"
-              href="tel:+919891015404"
-              aria-label="Call Divine Leaf at +91 9891015404"
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.34 9.28 19.79 19.79 0 01.25 4.63 2 2 0 012.23 2.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 10a16 16 0 006.29 6.29l.57-.57a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+          <a className="brand" href="#main" aria-label="Divine Leaf home">
+            <div className="brand-emblem" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 4c6 0 10 4 10 10s-4 14-10 14S6 22 6 14 10 4 16 4Z" stroke="currentColor" strokeWidth="1.2"/>
+                <path d="M16 6v22M16 12c-2 1-4 3-5 5M16 12c2 1 4 3 5 5M16 18c-2 1-3 2-4 4M16 18c2 1 3 2 4 4" stroke="currentColor" strokeWidth="1" opacity="0.7"/>
               </svg>
-              +91 9891015404
+            </div>
+            <div className="brand-text">
+              <div className="brand-name">Divine Leaf</div>
+              <div className="brand-tag">Pure Gold &amp; Organic Henna</div>
+            </div>
+          </a>
+
+          <ul className="nav-links" role="menubar">
+            {[
+              { href: "#product", label: "Shop" },
+              { href: "#about", label: "Our Story" },
+              { href: "#how-to", label: "How To Use" },
+              { href: "#reviews", label: "Reviews" },
+              { href: "#follow", label: "Follow" },
+              { href: "#contact", label: "Contact" },
+            ].map((l) => (
+              <li key={l.href} role="none">
+                <a role="menuitem" href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="nav-right">
+            <a className="nav-phone" href="tel:+919891015404" aria-label="Call Divine Leaf">
+              <Icon.Phone width="13" height="13" /> +91 98910 15404
             </a>
             <button
-              className="btn-nav btn-nav-cart"
+              className="btn-cart-nav"
               onClick={() => setCartOpen(true)}
               aria-label={`Open cart, ${totalCartQty} items`}
             >
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <circle cx="9" cy="21" r="1" />
-                <circle cx="20" cy="21" r="1" />
-                <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" />
-              </svg>
-              Cart
-              {totalCartQty > 0 && (
-                <div className="cart-badge" aria-hidden="true">
-                  {totalCartQty}
-                </div>
-              )}
+              <Icon.Cart width="14" height="14" /> Cart
+              {totalCartQty > 0 && <span className="cart-badge">{totalCartQty}</span>}
             </button>
             <button
               className={`nav-burger ${mobileMenuOpen ? "open" : ""}`}
@@ -196,9 +294,7 @@ function App() {
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((o) => !o)}
             >
-              <span></span>
-              <span></span>
-              <span></span>
+              <span></span><span></span><span></span>
             </button>
           </div>
         </nav>
@@ -213,712 +309,523 @@ function App() {
           aria-hidden={!mobileMenuOpen}
         >
           <div className="mobile-menu-head">
-            <div className="nav-logo-main">Divine Leaf</div>
+            <div>
+              <div className="brand-name">Divine Leaf</div>
+              <div className="brand-tag">Pure Gold &amp; Organic</div>
+            </div>
             <button
               className="mobile-menu-close"
               aria-label="Close menu"
               onClick={() => setMobileMenuOpen(false)}
-            >
-              ×
-            </button>
+            >×</button>
           </div>
           <ul className="mobile-menu-links">
             {[
               { href: "#product", label: "Shop" },
-              { href: "#about", label: "About" },
+              { href: "#about", label: "Our Story" },
               { href: "#how-to", label: "How To Use" },
               { href: "#reviews", label: "Reviews" },
               { href: "#contact", label: "Contact" },
             ].map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setMobileMenuOpen(false)}>
-                  {l.label}
-                </a>
+                <a href={l.href} onClick={() => setMobileMenuOpen(false)}>{l.label}</a>
               </li>
             ))}
           </ul>
           <div className="mobile-menu-foot">
             <a className="nav-phone" href="tel:+919891015404">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.34 9.28 19.79 19.79 0 01.25 4.63 2 2 0 012.23 2.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 10a16 16 0 006.29 6.29l.57-.57a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-              </svg>
-              +91 9891015404
+              <Icon.Phone width="13" height="13" /> +91 98910 15404
             </a>
+            <div className="mobile-socials">
+              <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon.Instagram /></a>
+              <a href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Icon.Facebook /></a>
+              <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Icon.YouTube /></a>
+            </div>
           </div>
         </aside>
       </header>
 
+      <aside className="social-rail" aria-label="Social media links">
+        <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Follow on Instagram"><Icon.Instagram /></a>
+        <a href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Like on Facebook"><Icon.Facebook /></a>
+        <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" aria-label="Subscribe on YouTube"><Icon.YouTube /></a>
+      </aside>
+
       <main id="main" role="main">
+        {/* ── HERO ── */}
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-left">
-            <div className="hero-badge">100% Natural &amp; Chemical Free</div>
-            <h1 className="hero-title" id="hero-title">
-              Pure Organic Henna
-              <br />
-              for <em>Naturally Beautiful</em>
-              <br />
-              <strong>Hair</strong>
-            </h1>
-            <p className="hero-sub">
-              Experience the power of nature with{" "}
-              <strong>Divine Leaf Organic Henna</strong> — soft, chemical-free
-              care for stronger, shinier hair. Made with love, purity, and the
-              goodness of natural leaves.
-            </p>
-            <div className="hero-actions">
-              <button
-                className="btn-primary"
-                onClick={() =>
-                  document
-                    .getElementById("product")
-                    .scrollIntoView({ behavior: "smooth" })
-                }
-              >
-                Shop Now
-              </button>
-              <button
-                className="btn-secondary"
-                onClick={() =>
-                  document
-                    .getElementById("how-to")
-                    .scrollIntoView({ behavior: "smooth" })
-                }
-              >
-                How To Use
-              </button>
-            </div>
-            <ul className="hero-trust" aria-label="Product trust points">
-              {[
-                "100% Organic",
-                "No Chemicals",
-                "Safe for Regular Use",
-                "Smooth &amp; Soft Texture",
-              ].map((t) => (
-                <li key={t} className="hero-trust-item">
-                  <span className="trust-check" aria-hidden="true">
-                    ✔
-                  </span>
-                  <span dangerouslySetInnerHTML={{ __html: t }} />
-                </li>
-              ))}
-            </ul>
+          <div className="hero-bg-leaves" aria-hidden="true">
+            <svg className="leaf-tl" viewBox="0 0 200 200" fill="none">
+              <path d="M100 10 C170 20 190 80 180 130 C170 170 130 190 80 180 C40 170 20 130 30 90 C50 40 70 20 100 10Z" stroke="currentColor" strokeWidth="0.8"/>
+              <path d="M100 10 L100 190" stroke="currentColor" strokeWidth="0.4"/>
+              <path d="M100 50 Q60 80 30 100" stroke="currentColor" strokeWidth="0.4"/>
+              <path d="M100 90 Q60 120 35 140" stroke="currentColor" strokeWidth="0.4"/>
+              <path d="M100 50 Q140 80 170 100" stroke="currentColor" strokeWidth="0.4"/>
+              <path d="M100 90 Q140 120 165 140" stroke="currentColor" strokeWidth="0.4"/>
+            </svg>
+            <svg className="leaf-br" viewBox="0 0 200 200" fill="none">
+              <path d="M100 10 C170 20 190 80 180 130 C170 170 130 190 80 180 C40 170 20 130 30 90 C50 40 70 20 100 10Z" stroke="currentColor" strokeWidth="0.8"/>
+              <path d="M100 10 L100 190" stroke="currentColor" strokeWidth="0.4"/>
+              <path d="M100 50 Q60 80 30 100" stroke="currentColor" strokeWidth="0.4"/>
+              <path d="M100 90 Q60 120 35 140" stroke="currentColor" strokeWidth="0.4"/>
+              <path d="M100 50 Q140 80 170 100" stroke="currentColor" strokeWidth="0.4"/>
+              <path d="M100 90 Q140 120 165 140" stroke="currentColor" strokeWidth="0.4"/>
+            </svg>
           </div>
-          <div className="hero-right">
-            <div className="hero-img-wrap">
-              <svg
-                className="hero-leaf-bg"
-                viewBox="0 0 200 200"
-                fill="none"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path
-                  d="M100 10 C160 10, 190 60, 190 100 C190 155, 150 190, 100 190 C40 185, 10 130, 20 80 C30 30, 60 10, 100 10Z"
-                  fill="#1a3d1f"
-                />
-                <path
-                  d="M100 30 L100 180"
-                  stroke="#fff"
-                  strokeWidth="2"
-                  opacity="0.3"
-                />
-                <path
-                  d="M100 60 Q60 90 30 100"
-                  stroke="#fff"
-                  strokeWidth="1.5"
-                  opacity="0.2"
-                />
-                <path
-                  d="M100 90 Q58 115 35 130"
-                  stroke="#fff"
-                  strokeWidth="1.5"
-                  opacity="0.2"
-                />
-                <path
-                  d="M100 60 Q140 90 170 100"
-                  stroke="#fff"
-                  strokeWidth="1.5"
-                  opacity="0.2"
-                />
-                <path
-                  d="M100 90 Q142 115 165 130"
-                  stroke="#fff"
-                  strokeWidth="1.5"
-                  opacity="0.2"
-                />
-              </svg>
-              <div className="hero-img-frame">
-                <img
-                  src="uploads/Screenshot 2026-05-01 at 5.03.28 PM.png"
-                  alt="Divine Leaf Organic Henna Powder 100g pack — natural chemical-free hair dye"
-                  width="600"
-                  height="600"
-                  fetchpriority="high"
-                  decoding="async"
-                />
-              </div>
-              <div
-                className="hero-img-badge"
-                aria-label="100% Natural and Chemical Free"
-              >
-                <strong>100%</strong>
-                Natural
-                <br />
-                Chemical
-                <br />
-                Free
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          className="section-wrap alt"
-          id="about"
-          aria-labelledby="about-title"
-        >
-          <div className="about-grid">
-            <div className="about-img">
-              <img
-                src="uploads/Screenshot 2026-05-01 at 5.03.28 PM.png"
-                alt="Divine Leaf Organic Henna — inspired by nature and tradition"
-                loading="lazy"
-                decoding="async"
-                width="600"
-                height="600"
-              />
-            </div>
-            <div className="about-content">
-              <div className="section-eyebrow left">Our Story</div>
-              <h2 className="section-title" id="about-title">
-                Inspired by nature
-                <br />
-                and <em>tradition.</em>
-              </h2>
-              <div
-                className="gold-divider"
-                style={{ margin: "16px 0 24px", justifyContent: "flex-start" }}
-              >
-                <div className="gold-divider-line"></div>
-                <div className="gold-divider-icon">✦</div>
-                <div className="gold-divider-line"></div>
-              </div>
-              <p className="about-text">
-                Divine Leaf is inspired by nature and tradition. We create hair
-                care products that are{" "}
-                <strong>safe, organic, and chemical-free</strong>, so you can
-                care for your hair without compromise.
+          <div className="hero-grid">
+            <div className="hero-left">
+              <div className="hero-pre">Introducing · First Time in India</div>
+              <h1 className="hero-title" id="hero-title">
+                Organic
+                <span className="accent">Golden Henna</span>
+                <span className="small">Pure Gold &amp; Organic Henna</span>
+              </h1>
+              <p className="hero-sub">
+                <em>Pure by Nature.</em> Perfect for you. A heritage botanical formula that
+                conditions, strengthens and crowns your hair with a natural golden-brown
+                glow — without a single chemical.
               </p>
-              <p className="about-text">
-                Our henna is made with love, purity, and the goodness of natural
-                leaves — harvested from pristine farms and processed without
-                harsh chemicals to deliver the richest, most natural colour
-                possible.
-              </p>
-              <button
-                className="btn-primary"
-                onClick={() =>
-                  document
-                    .getElementById("product")
-                    .scrollIntoView({ behavior: "smooth" })
-                }
-              >
-                Shop Now
-              </button>
+              <div className="hero-cta">
+                <button className="btn-primary" onClick={() => scrollTo("product")}>
+                  Shop Golden Henna <Icon.Arrow />
+                </button>
+                <button className="btn-ghost" onClick={() => scrollTo("how-to")}>
+                  How To Use
+                </button>
+              </div>
+              <div className="hero-meta">
+                <div className="hero-meta-item">
+                  <div>
+                    <div className="hero-meta-num">100%</div>
+                    <div className="hero-meta-lbl">Organic<br/>Certified</div>
+                  </div>
+                </div>
+                <div className="hero-meta-item">
+                  <div>
+                    <div className="hero-meta-num">10k+</div>
+                    <div className="hero-meta-lbl">Happy<br/>Customers</div>
+                  </div>
+                </div>
+                <div className="hero-meta-item">
+                  <div>
+                    <div className="hero-meta-num">4.9★</div>
+                    <div className="hero-meta-lbl">2,847<br/>Reviews</div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
-
-        <section
-          className="section-wrap dark section-center"
-          aria-labelledby="why-title"
-        >
-          <div className="section-eyebrow">Why Choose Us</div>
-          <h2 className="section-title" id="why-title">
-            The Divine Leaf <em>Difference</em>
-          </h2>
-          <div className="gold-divider">
-            <div className="gold-divider-line"></div>
-            <div className="gold-divider-icon">✦</div>
-            <div className="gold-divider-line"></div>
-          </div>
-          <div className="why-grid-wrap">
-            <ul className="why-grid" role="list">
-              {[
-                {
-                  icon: "🌿",
-                  name: "100% Organic",
-                  desc: "Sourced from certified organic farms. Nothing artificial, ever.",
-                },
-                {
-                  icon: "⚗️",
-                  name: "No Chemicals",
-                  desc: "Zero ammonia, zero peroxide, zero parabens. Pure botanical goodness.",
-                },
-                {
-                  icon: "🔄",
-                  name: "Safe for Regular Use",
-                  desc: "Gentle enough to use every 4–6 weeks without damaging your hair.",
-                },
-                {
-                  icon: "✨",
-                  name: "Smooth &amp; Soft Texture",
-                  desc: "Leaves hair silky, manageable, and deeply conditioned after every use.",
-                },
-                {
-                  icon: "🏆",
-                  name: "Trusted Quality",
-                  desc: "10,000+ happy customers across India trust Divine Leaf for natural colour.",
-                },
-              ].map((w) => (
-                <li key={w.name} className="why-card">
-                  <span className="why-icon" aria-hidden="true">
-                    {w.icon}
-                  </span>
-                  <h3 className="why-name">{w.name}</h3>
-                  <p
-                    className="why-desc"
-                    dangerouslySetInnerHTML={{ __html: w.desc }}
+            <div className="hero-right">
+              <div className="hero-product">
+                <div className="hero-product-ring" aria-hidden="true"></div>
+                <div className="hero-product-ring-inner" aria-hidden="true"></div>
+                <div className="hero-product-frame">
+                  <span className="hero-corner tl"></span>
+                  <span className="hero-corner tr"></span>
+                  <span className="hero-corner bl"></span>
+                  <span className="hero-corner br"></span>
+                  <img
+                    src="uploads/Screenshot 2026-05-01 at 5.03.28 PM.png"
+                    alt="Divine Leaf Organic Golden Henna packaging — pure gold and organic henna"
+                    width="600" height="720"
+                    fetchpriority="high" decoding="async"
                   />
-                  <div className="why-line" aria-hidden="true"></div>
-                </li>
-              ))}
-            </ul>
-            <div className="why-slider-hint" aria-hidden="true">
-              ← swipe →
+                </div>
+                <div className="hero-medal" aria-label="100% Natural Chemical Free">
+                  <div>
+                    <strong>100%</strong>
+                    Natural<br/>Chemical<br/>Free
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
+        {/* ── PROMISE BENTO ── 6 features from packaging */}
+        <section className="promise" aria-labelledby="promise-title">
+          <div className="promise-head reveal">
+            <h2 id="promise-title">
+              Six promises<br/>on every <em>pack.</em>
+            </h2>
+            <p>The same six guarantees stamped on our packaging — your hair, naturally golden, naturally strong.</p>
+          </div>
+          <div className="promise-grid reveal-stagger">
+            {PROMISE_FEATURES.map((f, i) => (
+              <div className="promise-card" key={f.name}>
+                <span className="promise-num">No. {String(i + 1).padStart(2, "0")}</span>
+                <div className="promise-icon">{f.icon}</div>
+                <h3 className="promise-name">{f.name}</h3>
+                <p className="promise-desc">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── ABOUT ── */}
+        <section className="about" id="about" aria-labelledby="about-title">
+          <div className="about-grid">
+            <div className="about-img-wrap reveal">
+              <img
+                src="uploads/WhatsApp Image 2026-05-01 at 2.53.09 PM.jpeg"
+                alt="Divine Leaf — inspired by nature and tradition"
+                loading="lazy" decoding="async"
+                width="600" height="750"
+              />
+              <div className="about-img-tag">est. 2024 · made in India</div>
+            </div>
+            <div className="about-content reveal">
+              <div className="about-eyebrow">— Our Story</div>
+              <h2 id="about-title">
+                Heritage botany,<br/>bottled with <em>care.</em>
+              </h2>
+              <p className="about-text">
+                Divine Leaf is the story of <strong>Pure Gold &amp; Organic Henna</strong> — a brand
+                rooted in Indian tradition and crafted for the modern woman. Every leaf is
+                hand-selected, sun-dried and stone-milled to retain its full pigment and goodness.
+              </p>
+              <p className="about-text">
+                No ammonia. No peroxide. No parabens. Just <strong>botanical purity</strong>,
+                a warm golden-brown tint and the quiet confidence of natural beauty.
+              </p>
+              <div className="about-stats">
+                <div>
+                  <div className="about-stat-num">100g</div>
+                  <div className="about-stat-lbl">Single Pack</div>
+                </div>
+                <div>
+                  <div className="about-stat-num">2h</div>
+                  <div className="about-stat-lbl">Application</div>
+                </div>
+                <div>
+                  <div className="about-stat-num">0</div>
+                  <div className="about-stat-lbl">Chemicals</div>
+                </div>
+              </div>
+              <button className="btn-primary" onClick={() => scrollTo("product")}>
+                Discover the Pack <Icon.Arrow />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* ── PRODUCT ── */}
         <section
-          className="product-section"
-          id="product"
+          className="product" id="product"
           aria-labelledby="product-title"
-          itemScope
-          itemType="https://schema.org/Product"
+          itemScope itemType="https://schema.org/Product"
         >
           <meta itemProp="sku" content="DL-HENNA-100G" />
           <meta itemProp="brand" content="Divine Leaf" />
           <meta itemProp="category" content="Hair Care > Hair Colour > Henna" />
-          <article className="product-gallery">
-            <figure className="product-main-img">
-              <img
-                src={productImages[activeThumb]}
-                alt="Divine Leaf Organic Henna Powder — natural chemical-free hair dye"
-                itemProp="image"
-                style={{ maxHeight: 460, objectFit: "cover", width: "100%" }}
-                width="600"
-                height="600"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption className="visually-hidden">
-                Divine Leaf Organic Henna Powder, 100g pack
-              </figcaption>
-            </figure>
-            <div
-              className="product-thumbs"
-              role="list"
-              aria-label="Product image thumbnails"
-            >
-              {productImages.map((img, i) => (
-                <button
-                  type="button"
-                  key={i}
-                  className={`product-thumb ${activeThumb === i ? "active" : ""}`}
-                  onClick={() => setActiveThumb(i)}
-                  role="listitem"
-                  aria-label={`View product image ${i + 1}`}
-                  aria-pressed={activeThumb === i}
-                >
-                  <img
-                    src={img}
-                    alt={`Divine Leaf Organic Henna view ${i + 1}`}
-                    loading="lazy"
-                    decoding="async"
-                    width="100"
-                    height="100"
-                  />
-                </button>
-              ))}
+          <div className="product-grid">
+            <div className="product-gallery reveal">
+              <figure className="product-main">
+                <span className="product-main-tag">Bestseller</span>
+                <img
+                  src={productImages[activeThumb]}
+                  alt="Divine Leaf Organic Golden Henna — natural chemical-free hair colour"
+                  itemProp="image"
+                  width="600" height="660"
+                  loading="lazy" decoding="async"
+                />
+                <figcaption className="visually-hidden">
+                  Divine Leaf Organic Golden Henna, 100g pack
+                </figcaption>
+              </figure>
+              <div className="product-thumbs" role="list" aria-label="Product images">
+                {productImages.map((img, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`product-thumb ${activeThumb === i ? "active" : ""}`}
+                    onClick={() => setActiveThumb(i)}
+                    aria-pressed={activeThumb === i}
+                    aria-label={`Image ${i + 1}`}
+                  >
+                    <img src={img} alt={`View ${i + 1}`} loading="lazy" width="100" height="100" />
+                  </button>
+                ))}
+              </div>
             </div>
-          </article>
 
-          <div className="product-info">
-            <ul className="product-badge-row" aria-label="Product highlights">
-              <li className="product-badge">100% Natural</li>
-              <li className="product-badge">Chemical Free</li>
-              <li className="product-badge">Pure Herbal</li>
-            </ul>
-            <h2 className="product-name" id="product-title" itemProp="name">
-              Divine Leaf
-              <br />
-              <em>Organic Henna Powder</em>
-            </h2>
-            <p className="product-tagline" itemProp="description">
-              Natural Hair Colouring · Deep Conditioning · 100g
-            </p>
-            <div
-              className="product-stars"
-              itemProp="aggregateRating"
-              itemScope
-              itemType="https://schema.org/AggregateRating"
-            >
-              <span className="stars" aria-hidden="true">
-                ★★★★★
-              </span>
-              <span className="review-count">
-                <span itemProp="ratingValue">4.9</span> ·{" "}
-                <span itemProp="reviewCount">2847</span> reviews
-              </span>
-              <meta itemProp="bestRating" content="5" />
-              <meta itemProp="worstRating" content="1" />
-            </div>
-            <ul className="product-features" aria-label="Product features">
-              {[
-                "Natural Hair Coloring",
-                "Deep Conditioning Formula",
-                "Promotes Hair Growth",
-                "Reduces Hair Fall",
-                "Covers Greys Naturally",
-                "Pure Herbal Powder",
-              ].map((f) => (
-                <li key={f}>
-                  <div className="feat-dot" aria-hidden="true">
-                    ✓
-                  </div>
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <div
-              className="product-price-row"
-              itemProp="offers"
-              itemScope
-              itemType="https://schema.org/Offer"
-            >
-              <meta itemProp="priceCurrency" content="INR" />
-              <meta itemProp="price" content={String(price)} />
-              <meta
-                itemProp="availability"
-                content="https://schema.org/InStock"
-              />
-              <meta
-                itemProp="itemCondition"
-                content="https://schema.org/NewCondition"
-              />
-              <meta itemProp="url" content="https://divineleaf.in/#product" />
-              <div className="product-price">
-                <sup>₹</sup>
-                {price}
+            <div className="product-info reveal">
+              <div className="eyebrow left">— New Launch · India Only</div>
+              <h2 className="product-name" id="product-title" itemProp="name">
+                Divine Leaf
+                <em>Organic Golden Henna</em>
+              </h2>
+              <p className="product-desc" itemProp="description">
+                <em>Pure by Nature. Perfect for You.</em> A 100% organic, chemical-free henna
+                that delivers a warm golden-brown tint, deep conditioning and natural strength —
+                in a single 100g pack.
+              </p>
+              <div className="product-rating"
+                itemProp="aggregateRating" itemScope
+                itemType="https://schema.org/AggregateRating">
+                <span className="stars" aria-hidden="true">★★★★★</span>
+                <span className="meta">
+                  <strong itemProp="ratingValue">4.9</strong> ·{" "}
+                  <span itemProp="reviewCount">2,847</span> reviews
+                </span>
+                <meta itemProp="bestRating" content="5" />
+                <meta itemProp="worstRating" content="1" />
               </div>
-              <div className="product-price-old">
-                <s aria-label={`Original price ${oldPrice} rupees`}>
-                  ₹{oldPrice}
-                </s>
-              </div>
-              <div className="product-price-save">Save ₹{oldPrice - price}</div>
-            </div>
-            <div className="qty-row">
-              <label className="qty-label" htmlFor="qty-input">
-                Qty
-              </label>
-              <div className="qty-ctrl">
-                <button
-                  className="qty-btn"
-                  onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  aria-label="Decrease quantity"
-                >
-                  −
-                </button>
-                <output id="qty-input" className="qty-num" aria-live="polite">
-                  {qty}
-                </output>
-                <button
-                  className="qty-btn"
-                  onClick={() => setQty((q) => q + 1)}
-                  aria-label="Increase quantity"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-            <button
-              className="btn-buy"
-              onClick={buyNow}
-              aria-label={`Buy now ${qty} for ₹${(price * qty).toFixed(0)}`}
-            >
-              Buy Now — ₹{(price * qty).toFixed(0)}
-            </button>
-            <button
-              className="btn-cart"
-              onClick={addToCart}
-              aria-label="Add to cart"
-            >
-              + Add to Cart
-            </button>
-            <ul className="product-assurances" aria-label="Purchase assurances">
-              {[
-                "🔒 Secure Payment",
-                "🚚 Free delivery above ₹499",
-                "↩ 30-day guarantee",
-                "🌿 100% Natural",
-              ].map((a) => (
-                <li key={a} className="assurance">
-                  {a}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
 
-        <section className="how-to-section" id="how-to">
-          <div className="section-center">
-            <div className="section-eyebrow">Step by Step</div>
-            <h2 className="section-title">
-              How to Use <em>Divine Leaf</em>
-            </h2>
-            <div className="gold-divider">
-              <div className="gold-divider-line"></div>
-              <div className="gold-divider-icon">✦</div>
-              <div className="gold-divider-line"></div>
-            </div>
-          </div>
-          <div className="steps-grid">
-            {[
-              {
-                n: 1,
-                icon: "🥣",
-                title: "Mix",
-                sub: "Prepare the paste",
-                desc: "Mix 1 spoon of curd (yogurt) and warm water with Divine Leaf henna until you get a smooth paste.",
-              },
-              {
-                n: 2,
-                icon: "⏰",
-                title: "Soak",
-                sub: "5 to 6 hours",
-                desc: "Soak it for 5 to 6 hours for the best colour release and deep pigmentation.",
-              },
-              {
-                n: 3,
-                icon: "💆",
-                title: "Apply",
-                sub: "Roots to tips",
-                desc: "Apply the mixture to your hair, ensuring even coverage from roots to tips.",
-              },
-              {
-                n: 4,
-                icon: "🕐",
-                title: "Let it Sit",
-                sub: "2 hours",
-                desc: "Let it sit for 2 hours for deep nourishment and rich colour penetration.",
-              },
-              {
-                n: 5,
-                icon: "🚿",
-                title: "Wash",
-                sub: "Normal water",
-                desc: "Wash it off with normal water and enjoy naturally coloured, healthy, and shiny hair.",
-              },
-            ].map((s) => (
-              <div key={s.n} className="step-card">
-                <div className="step-num">{s.n}</div>
-                <span className="step-icon">{s.icon}</span>
-                <div className="step-title">{s.title}</div>
-                <div className="step-sub">{s.sub}</div>
-                <div className="step-desc">{s.desc}</div>
-              </div>
-            ))}
-          </div>
-          <div className="how-to-tagline">
-            ✦ Natural Beauty, Naturally You! ✦
-          </div>
-        </section>
+              <ul className="product-features">
+                {PROMISE_FEATURES.map((f) => (
+                  <li key={f.name}>
+                    <span className="dot"><Icon.Check width="12" height="12" /></span>
+                    {f.name}
+                  </li>
+                ))}
+              </ul>
 
-        <section className="section-wrap dark section-center">
-          <div className="section-eyebrow">Benefits</div>
-          <h2 className="section-title">
-            What Divine Leaf <em>Does for You</em>
-          </h2>
-          <div className="gold-divider">
-            <div className="gold-divider-line"></div>
-            <div className="gold-divider-icon">✦</div>
-            <div className="gold-divider-line"></div>
-          </div>
-          <div className="benefits-grid">
-            {[
-              {
-                icon: "✨",
-                title: "Adds Shine",
-                desc: "Botanical oils coat each strand, reflecting light for mirror-like gloss and natural lustre.",
-              },
-              {
-                icon: "💪",
-                title: "Strengthens Hair",
-                desc: "Henna protein bonds fill gaps in the hair cortex, reducing breakage and improving tensile strength.",
-              },
-              {
-                icon: "🌊",
-                title: "Improves Texture",
-                desc: "Transforms coarse or damaged hair into silky, manageable locks with every application.",
-              },
-              {
-                icon: "❄️",
-                title: "Natural Cooling Effect",
-                desc: "Henna's natural cooling properties soothe the scalp, reducing irritation and promoting comfort.",
-              },
-            ].map((b) => (
-              <div key={b.title} className="benefit-card">
-                <div className="benefit-icon-wrap">{b.icon}</div>
-                <div>
-                  <div className="benefit-title">{b.title}</div>
-                  <div className="benefit-desc">{b.desc}</div>
+              <div
+                className="price-row"
+                itemProp="offers" itemScope
+                itemType="https://schema.org/Offer"
+              >
+                <meta itemProp="priceCurrency" content="INR" />
+                <meta itemProp="price" content={String(price)} />
+                <meta itemProp="availability" content="https://schema.org/InStock" />
+                <meta itemProp="itemCondition" content="https://schema.org/NewCondition" />
+                <meta itemProp="url" content="https://divineleaf.in/#product" />
+                <div className="price"><sup>₹</sup>{price}</div>
+                <div className="price-old">
+                  <s aria-label={`Original price ${oldPrice} rupees`}>₹{oldPrice}</s>
+                </div>
+                <div className="price-save">Save ₹{oldPrice - price}</div>
+              </div>
+
+              <div className="qty-row">
+                <label className="qty-label" htmlFor="qty-input">Quantity</label>
+                <div className="qty-ctrl">
+                  <button className="qty-btn" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease">−</button>
+                  <output id="qty-input" className="qty-num" aria-live="polite">{qty}</output>
+                  <button className="qty-btn" onClick={() => setQty((q) => q + 1)} aria-label="Increase">+</button>
                 </div>
               </div>
-            ))}
+
+              <button
+                className="btn-buy"
+                onClick={buyNow}
+                aria-label={`Buy now ${qty} for ₹${(price * qty).toFixed(0)}`}
+              >
+                Buy Now · ₹{(price * qty).toFixed(0)} <Icon.Arrow width="14" height="14" />
+              </button>
+              <button className="btn-add" onClick={addToCart} aria-label="Add to cart">
+                + Add to Cart
+              </button>
+
+              <ul className="assurances">
+                <li><Icon.Lock /> Secure Razorpay payment</li>
+                <li><Icon.Truck /> Free delivery above ₹499</li>
+                <li><Icon.Refresh /> 30-day satisfaction</li>
+                <li><Icon.Leaf /> 100% natural &amp; vegan</li>
+              </ul>
+            </div>
           </div>
         </section>
 
-        <section className="section-wrap section-center" id="reviews">
-          <div className="section-eyebrow">Customer Reviews</div>
-          <h2 className="section-title">
-            What Our Customers <em>Say</em>
-          </h2>
-          <div className="gold-divider">
-            <div className="gold-divider-line"></div>
-            <div className="gold-divider-icon">✦</div>
-            <div className="gold-divider-line"></div>
+        {/* ── HOW TO USE ── */}
+        <section className="howto" id="how-to" aria-labelledby="howto-title">
+          <div className="howto-head reveal">
+            <div className="eyebrow">— Ritual</div>
+            <h2 id="howto-title">How to use <em>Golden Henna</em></h2>
+            <p>A five-step ritual. Two-hour transformation. Centuries of tradition in one bowl.</p>
           </div>
-          <div className="reviews-grid">
+          <div className="howto-steps reveal-stagger">
             {[
-              {
-                text: "My hair feels so soft and natural after using Divine Leaf Henna! I've tried many products but nothing compares to this.",
-                author: "Priya S.",
-                location: "Delhi",
-                stars: 5,
-              },
-              {
-                text: "Finally found a chemical-free henna that actually works! My greys are covered beautifully and my hair feels stronger.",
-                author: "Meena R.",
-                location: "Mumbai",
-                stars: 5,
-              },
-              {
-                text: "I love how easy it is to apply and the colour lasts so long. Completely natural, no smell issues. Absolutely love it!",
-                author: "Sunita K.",
-                location: "Bangalore",
-                stars: 5,
-              },
-            ].map((r) => (
-              <div key={r.author} className="review-card">
-                <div className="review-stars">{"★".repeat(r.stars)}</div>
-                <div className="review-text">"{r.text}"</div>
-                <div className="review-author">{r.author}</div>
-                <div className="review-location">{r.location}</div>
+              { n: 1, icon: "🥣", title: "Mix", time: "5 min", desc: "Mix 1 spoon of curd and warm water with Divine Leaf henna into a smooth paste." },
+              { n: 2, icon: "⏳", title: "Soak", time: "5–6 hr", desc: "Soak the paste for 5 to 6 hours for the best colour release and deep pigmentation." },
+              { n: 3, icon: "🖌️", title: "Apply", time: "20 min", desc: "Apply the mixture to your hair, ensuring even coverage from roots to tips." },
+              { n: 4, icon: "🌿", title: "Let it Sit", time: "2 hr", desc: "Let it sit for 2 hours for deep nourishment and rich colour penetration." },
+              { n: 5, icon: "💧", title: "Wash", time: "5 min", desc: "Rinse with normal water and enjoy naturally coloured, healthy, shiny hair." },
+            ].map((s) => (
+              <article className="howto-step" key={s.n}>
+                <div className="howto-step-num">{s.n}</div>
+                <div className="howto-step-icon" aria-hidden="true">{s.icon}</div>
+                <div className="howto-step-title">{s.title}</div>
+                <div className="howto-step-time">{s.time}</div>
+                <div className="howto-step-desc">{s.desc}</div>
+              </article>
+            ))}
+          </div>
+          <div className="howto-cta reveal">
+            ✦ <strong>Pro tip:</strong> Apply on freshly washed, towel-dry hair for richest tint ✦
+          </div>
+        </section>
+
+        {/* ── BENEFITS ── */}
+        <section className="section-dark" aria-labelledby="benefits-title">
+          <div className="section-head reveal">
+            <div className="eyebrow">— Why Golden Henna</div>
+            <h2 id="benefits-title">What Divine Leaf <em>does for you</em></h2>
+            <p>From the very first wash, your hair tells the story.</p>
+          </div>
+          <div className="benefits-grid reveal-stagger">
+            {[
+              { num: "01", icon: <Icon.Sparkle />, title: "Adds Brilliant Shine", desc: "Botanical oils coat each strand, reflecting light for a mirror-like, natural lustre." },
+              { num: "02", icon: <Icon.Shield />, title: "Strengthens Hair", desc: "Henna proteins bond into the cortex, reducing breakage and improving tensile strength." },
+              { num: "03", icon: <Icon.Drop />, title: "Improves Texture", desc: "Transforms coarse or damaged hair into silky, manageable locks with every application." },
+              { num: "04", icon: <Icon.Leaf />, title: "Natural Cooling Effect", desc: "Henna's natural cooling soothes the scalp, calms irritation and promotes comfort." },
+            ].map((b) => (
+              <div key={b.title} className="benefit">
+                <span className="benefit-num">{b.num}</span>
+                <div className="benefit-icon">{b.icon}</div>
+                <h3>{b.title}</h3>
+                <p>{b.desc}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="contact-section" id="contact">
-          <div className="section-eyebrow">Get in Touch</div>
-          <h2 className="section-title" style={{ textAlign: "center" }}>
-            We're Here to <em>Help</em>
-          </h2>
-          <div className="gold-divider">
-            <div className="gold-divider-line"></div>
-            <div className="gold-divider-icon">✦</div>
-            <div className="gold-divider-line"></div>
+        {/* ── REVIEWS ── */}
+        <section className="section-dark" id="reviews" aria-labelledby="reviews-title" style={{ paddingTop: 0 }}>
+          <div className="section-head reveal">
+            <div className="eyebrow">— Voices of Divine Leaf</div>
+            <h2 id="reviews-title">What our customers <em>are saying</em></h2>
+            <p>Real women. Real reviews. Real golden tresses.</p>
           </div>
-          <div className="contact-grid">
+          <div className="reviews-grid reveal-stagger">
+            {[
+              { text: "My hair feels so soft and natural after using Divine Leaf Golden Henna. The tone is gorgeous and lasts weeks.", author: "Priya S.", location: "Delhi", initial: "P", stars: 5 },
+              { text: "Finally found a chemical-free henna that actually works! My greys are gone and my hair feels stronger.", author: "Meena R.", location: "Mumbai", initial: "M", stars: 5 },
+              { text: "I love how easy it is to apply and the colour lasts so long. Completely natural, no smell. Absolutely love it!", author: "Sunita K.", location: "Bangalore", initial: "S", stars: 5 },
+            ].map((r) => (
+              <article key={r.author} className="review">
+                <div className="review-stars">{"★".repeat(r.stars)}</div>
+                <p className="review-text">"{r.text}"</p>
+                <div className="review-meta">
+                  <div className="review-avatar">{r.initial}</div>
+                  <div>
+                    <div className="review-author">{r.author}</div>
+                    <div className="review-loc">{r.location}, India</div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ── SOCIAL CTA ── */}
+        <section className="social-section" id="follow" aria-labelledby="follow-title">
+          <div className="social-head reveal">
+            <div className="eyebrow">— Join the family</div>
+            <h2 id="follow-title">Follow · Like · <em>Subscribe</em></h2>
+            <p>Tips, tutorials, transformations and giveaways. Join 50,000+ Divine Leaf naturals.</p>
+          </div>
+          <div className="social-cards reveal-stagger">
+            <a className="social-card" href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer">
+              <div className="social-card-icon"><Icon.Instagram /></div>
+              <div>
+                <h3>Instagram</h3>
+                <div className="handle">@divineleaf.in</div>
+              </div>
+              <p>Daily inspiration, before-and-afters, behind-the-leaves stories and exclusive launch drops.</p>
+              <div className="social-card-cta">Follow Us <Icon.Arrow /></div>
+            </a>
+
+            <a className="social-card" href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer">
+              <div className="social-card-icon"><Icon.Facebook /></div>
+              <div>
+                <h3>Facebook</h3>
+                <div className="handle">/divineleaf.in</div>
+              </div>
+              <p>Community stories, customer reviews and live Q&amp;A sessions with our botanical experts.</p>
+              <div className="social-card-cta">Like Our Page <Icon.Arrow /></div>
+            </a>
+
+            <a className="social-card" href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer">
+              <div className="social-card-icon"><Icon.YouTube /></div>
+              <div>
+                <h3>YouTube</h3>
+                <div className="handle">@divineleafnaturals</div>
+              </div>
+              <p>Step-by-step tutorials, ingredient deep-dives and natural haircare rituals from across India.</p>
+              <div className="social-card-cta">Subscribe <Icon.Arrow /></div>
+            </a>
+          </div>
+        </section>
+
+        {/* ── CONTACT ── */}
+        <section className="contact" id="contact" aria-labelledby="contact-title">
+          <div className="howto-head reveal" style={{ marginBottom: 56 }}>
+            <div className="eyebrow">— Get In Touch</div>
+            <h2 id="contact-title">We're here to <em>help</em></h2>
+            <p>For external use only. Keep out of sight and reach of children.</p>
+          </div>
+          <div className="contact-grid reveal-stagger">
+            <a className="contact-card" href="tel:+919891015404">
+              <div className="contact-icon"><Icon.Phone /></div>
+              <div className="contact-label">Phone &amp; WhatsApp</div>
+              <div className="contact-value">+91 98910 15404</div>
+            </a>
             <div className="contact-card">
-              <div className="contact-icon">📞</div>
-              <div className="contact-label">Phone</div>
-              <div className="contact-value">+91 9891015404</div>
-            </div>
-            <div className="contact-card">
-              <div className="contact-icon">📍</div>
-              <div className="contact-label">Location</div>
+              <div className="contact-icon"><Icon.Pin /></div>
+              <div className="contact-label">Made in</div>
               <div className="contact-value">India</div>
             </div>
             <div className="contact-card">
-              <div className="contact-icon">⏰</div>
+              <div className="contact-icon"><Icon.Clock /></div>
               <div className="contact-label">Support Hours</div>
-              <div className="contact-value">Mon–Sat 9am–7pm</div>
+              <div className="contact-value">Mon–Sat 9–7</div>
             </div>
           </div>
         </section>
 
+        {/* ── FOOTER ── */}
         <footer>
-          <div className="footer-top">
-            <div>
-              <div className="footer-brand-name">Divine Leaf</div>
-              <div className="footer-brand-sub">Organic Henna</div>
-              <div className="footer-about">
-                We create hair care products that are safe, organic, and
-                chemical-free, so you can care for your hair without compromise.
-                Made with love, purity, and the goodness of natural leaves.
-              </div>
-              <div className="footer-tagline">
-                ✦ Go Natural with Divine Leaf ✦
+          <div className="footer-grid">
+            <div className="footer-brand">
+              <a className="brand" href="#main" aria-label="Divine Leaf home">
+                <div className="brand-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none">
+                    <path d="M16 4c6 0 10 4 10 10s-4 14-10 14S6 22 6 14 10 4 16 4Z" stroke="currentColor" strokeWidth="1.2"/>
+                    <path d="M16 6v22M16 12c-2 1-4 3-5 5M16 12c2 1 4 3 5 5" stroke="currentColor" strokeWidth="1" opacity="0.7"/>
+                  </svg>
+                </div>
+                <div className="brand-text">
+                  <div className="brand-name">Divine Leaf</div>
+                  <div className="brand-tag">Pure Gold &amp; Organic Henna</div>
+                </div>
+              </a>
+              <p>Heritage botanical haircare from India. Hand-selected leaves, stone-milled in small batches, packed with nothing but pure plant goodness.</p>
+              <div className="footer-socials">
+                <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon.Instagram /></a>
+                <a href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Icon.Facebook /></a>
+                <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Icon.YouTube /></a>
               </div>
             </div>
             <div>
               <div className="footer-col-title">Shop</div>
               <ul className="footer-links">
-                <li>
-                  <a href="#product">Organic Henna</a>
-                </li>
-                <li>
-                  <a href="#product">Hair Care</a>
-                </li>
-                <li>
-                  <a href="#product">Starter Kits</a>
-                </li>
+                <li><a href="#product">Organic Golden Henna</a></li>
+                <li><a href="#product">100g Single Pack</a></li>
+                <li><a href="#product">Bulk Orders</a></li>
               </ul>
             </div>
             <div>
               <div className="footer-col-title">Learn</div>
               <ul className="footer-links">
-                <li>
-                  <a href="#about">About Us</a>
-                </li>
-                <li>
-                  <a href="#how-to">How To Use</a>
-                </li>
-                <li>
-                  <a href="#reviews">Reviews</a>
-                </li>
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#how-to">How To Use</a></li>
+                <li><a href="#reviews">Reviews</a></li>
               </ul>
             </div>
             <div>
-              <div className="footer-col-title">Contact</div>
+              <div className="footer-col-title">Follow</div>
               <ul className="footer-links">
-                <li>
-                  <a href="tel:+919891015404">+91 9891015404</a>
-                </li>
-                <li>
-                  <a href="#contact">India</a>
-                </li>
-                <li>
-                  <a href="#contact">Support</a>
-                </li>
+                <li><a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <li><a href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                <li><a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer">YouTube</a></li>
               </ul>
             </div>
           </div>
+          <div className="footer-tag">Natural Beauty, Naturally You</div>
           <div className="footer-bottom">
-            <span>© 2026 Divine Leaf Organic Henna. All rights reserved.</span>
-            <span>Privacy Policy · Terms of Service</span>
+            <span>© 2026 Divine Leaf. Pure Gold &amp; Organic Henna · Made in India.</span>
+            <span>Privacy · Terms · For external use only</span>
           </div>
         </footer>
 
@@ -941,35 +848,18 @@ function App() {
           />
         )}
 
-        <div className={`toast ${toast.show ? "show" : ""}`}>
-          🌿 {toast.msg}
-        </div>
+        <div className={`toast ${toast.show ? "show" : ""}`}>{toast.msg}</div>
 
         <TweaksPanel>
           <TweakSection label="Pricing">
-            <TweakNumber
-              label="Price (₹)"
-              value={tweaks.price}
-              min={99}
-              max={999}
-              step={1}
-              onChange={(v) => setTweak("price", v)}
-            />
-            <TweakNumber
-              label="Old Price (₹)"
-              value={tweaks.oldPrice}
-              min={100}
-              max={1499}
-              step={1}
-              onChange={(v) => setTweak("oldPrice", v)}
-            />
+            <TweakNumber label="Price (₹)" value={tweaks.price} min={99} max={999} step={1}
+              onChange={(v) => setTweak("price", v)} />
+            <TweakNumber label="Old Price (₹)" value={tweaks.oldPrice} min={100} max={1499} step={1}
+              onChange={(v) => setTweak("oldPrice", v)} />
           </TweakSection>
           <TweakSection label="Razorpay">
-            <TweakText
-              label="API Key"
-              value={tweaks.razorpayKey}
-              onChange={(v) => setTweak("razorpayKey", v)}
-            />
+            <TweakText label="API Key" value={tweaks.razorpayKey}
+              onChange={(v) => setTweak("razorpayKey", v)} />
           </TweakSection>
         </TweaksPanel>
       </main>

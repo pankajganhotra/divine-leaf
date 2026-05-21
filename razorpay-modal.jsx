@@ -32,7 +32,7 @@ window.RazorpayModal = function RazorpayModal({ totals, rzKey, onClose, onSucces
         currency: 'INR',
         name: 'Divine Leaf',
         description: 'Organic Henna Powder',
-        image: 'uploads/Screenshot 2026-05-01 at 5.03.28 PM.png',
+        image: 'uploads/product-pack.webp',
         order_id: '',
         handler: function(response) {
           setStep(2);

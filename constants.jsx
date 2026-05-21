@@ -7,7 +7,7 @@ window.TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 window.PRODUCT = {
   name: 'Divine Leaf Organic Golden Henna',
   meta: 'Pure Gold & Organic Henna · 100g · Made in India',
-  img: 'uploads/Screenshot 2026-05-01 at 5.03.28 PM.png',
+  img: 'uploads/product-pack.webp',
 };
 window.SHIPPING_THRESHOLD = 499;
 window.SHIPPING_COST = 49;

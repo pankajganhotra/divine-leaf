@@ -168,10 +168,11 @@ function App() {
   const totalCartQty = cart.reduce((s, i) => s + i.qty, 0);
 
   const productImages = [
-    "uploads/Screenshot 2026-05-01 at 5.03.28 PM.png",
-    "uploads/WhatsApp Image 2026-05-01 at 2.53.07 PM (2).jpeg",
-    "uploads/WhatsApp Image 2026-05-01 at 2.53.07 PM (1).jpeg",
-    "uploads/WhatsApp Image 2026-05-01 at 2.53.08 PM.jpeg",
+    "uploads/divine-leaf-golden-poster.webp",
+    "uploads/product-pack.webp",
+    "uploads/lifestyle-2.53.07-PM-2.webp",
+    "uploads/lifestyle-2.53.07-PM-1.webp",
+    "uploads/lifestyle-2.53.08-PM.webp",
   ];
 
   const showToast = (msg) => {
@@ -224,23 +225,23 @@ function App() {
       <header role="banner">
         <div className="announce" role="region" aria-label="Site announcements">
           <div className="announce-track" aria-hidden="false">
-            <span>🌿 Introducing Organic Golden Henna — first time in India</span>
+            <span>✦ Clean Beauty · Herbal Luxury · Modern Transformation</span>
+            <span className="dot">✦</span>
+            <span>Luxury Herbal Hair Colour, Redefined — first time in India</span>
+            <span className="dot">✦</span>
+            <span>Beyond Mehendi. Beyond Chemicals.</span>
             <span className="dot">✦</span>
             <span>Free delivery on orders above ₹499</span>
-            <span className="dot">✦</span>
-            <span>100% natural · chemical free</span>
-            <span className="dot">✦</span>
-            <span>Follow @divineleaf.in</span>
             <span className="dot">✦</span>
             <span>30-day satisfaction guarantee</span>
             <span className="dot">✦</span>
-            <span>🌿 Introducing Organic Golden Henna — first time in India</span>
+            <span>✦ Clean Beauty · Herbal Luxury · Modern Transformation</span>
+            <span className="dot">✦</span>
+            <span>Luxury Herbal Hair Colour, Redefined — first time in India</span>
+            <span className="dot">✦</span>
+            <span>Beyond Mehendi. Beyond Chemicals.</span>
             <span className="dot">✦</span>
             <span>Free delivery on orders above ₹499</span>
-            <span className="dot">✦</span>
-            <span>100% natural · chemical free</span>
-            <span className="dot">✦</span>
-            <span>Follow @divineleaf.in</span>
             <span className="dot">✦</span>
             <span>30-day satisfaction guarantee</span>
             <span className="dot">✦</span>
@@ -376,14 +377,15 @@ function App() {
             <div className="hero-left">
               <div className="hero-pre">Introducing · First Time in India</div>
               <h1 className="hero-title" id="hero-title">
-                Organic
-                <span className="accent">Golden Henna</span>
-                <span className="small">Pure Gold &amp; Organic Henna</span>
+                Luxury Herbal
+                <span className="accent">Hair Colour, Redefined</span>
+                <span className="small">Beyond Mehendi. Beyond Chemicals.</span>
               </h1>
               <p className="hero-sub">
-                <em>Pure by Nature.</em> Perfect for you. A heritage botanical formula that
-                conditions, strengthens and crowns your hair with a natural golden-brown
-                glow — without a single chemical.
+                India's premium <em>organic golden brown henna.</em> A category-defining
+                clean-beauty ritual — soft golden herbal glow, deep conditioning, real
+                strength. The future of herbal hair transformation, made for the modern
+                conscious consumer.
               </p>
               <div className="hero-cta">
                 <button className="btn-primary" onClick={() => scrollTo("product")}>
@@ -402,14 +404,14 @@ function App() {
                 </div>
                 <div className="hero-meta-item">
                   <div>
-                    <div className="hero-meta-num">10k+</div>
-                    <div className="hero-meta-lbl">Happy<br/>Customers</div>
+                    <div className="hero-meta-num">0</div>
+                    <div className="hero-meta-lbl">Chemicals<br/>Ammonia · Peroxide</div>
                   </div>
                 </div>
                 <div className="hero-meta-item">
                   <div>
-                    <div className="hero-meta-num">4.9★</div>
-                    <div className="hero-meta-lbl">2,847<br/>Reviews</div>
+                    <div className="hero-meta-num">100g</div>
+                    <div className="hero-meta-lbl">Single Pack<br/>Made in India</div>
                   </div>
                 </div>
               </div>
@@ -424,8 +426,8 @@ function App() {
                   <span className="hero-corner bl"></span>
                   <span className="hero-corner br"></span>
                   <img
-                    src="uploads/Screenshot 2026-05-01 at 5.03.28 PM.png"
-                    alt="Divine Leaf Organic Golden Henna packaging — pure gold and organic henna"
+                    src="uploads/divine-leaf-golden-poster.webp"
+                    alt="Divine Leaf Organic Golden Henna — luxury herbal hair colour, pure gold & organic"
                     width="600" height="720"
                     fetchpriority="high" decoding="async"
                   />
@@ -438,6 +440,67 @@ function App() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ── DIVINE LEAF DIFFERENCE ── positioning vs ordinary mehendi */}
+        <section className="difference" aria-labelledby="difference-title">
+          <div className="difference-head reveal">
+            <div className="eyebrow">— The Divine Leaf Difference</div>
+            <h2 id="difference-title">
+              Not another mehendi.<br/>A <em>new category</em> of clean luxury.
+            </h2>
+            <p>Divine Leaf is not competing with ordinary mehendi — we are creating an entirely new premium herbal hair colour category in India, at the intersection of clean beauty, holistic wellness and luxury self-care.</p>
+          </div>
+          <div className="difference-grid reveal-stagger">
+            <div className="difference-col difference-then">
+              <div className="difference-label">Ordinary Mehendi</div>
+              <ul>
+                <li>Harsh red-orange tone</li>
+                <li>Dries and dulls hair</li>
+                <li>Traditional, dated packaging</li>
+                <li>No premium positioning</li>
+                <li>Single-use, routine product</li>
+              </ul>
+            </div>
+            <div className="difference-col difference-now">
+              <div className="difference-label">Divine Leaf</div>
+              <ul>
+                <li>Soft, sophisticated golden glow</li>
+                <li>Nourishes, conditions, strengthens</li>
+                <li>Modern, premium clean-beauty design</li>
+                <li>Luxury wellness experience</li>
+                <li>A category-defining ritual</li>
+              </ul>
+            </div>
+          </div>
+          <blockquote className="difference-quote reveal">
+            “We are building a category-defining herbal beauty brand that transforms hair colouring from a damaging routine into a luxurious wellness experience.”
+            <cite>— Divine Leaf, brand vision</cite>
+          </blockquote>
+        </section>
+
+        {/* ── BRAND POSITIONING PILLARS ── */}
+        <section className="pillars" aria-labelledby="pillars-title">
+          <div className="pillars-head reveal">
+            <div className="eyebrow">— Where Divine Leaf Sits</div>
+            <h2 id="pillars-title">Five pillars of <em>modern beauty</em></h2>
+            <p>Divine Leaf lives at the intersection of the trends shaping the next decade of Indian beauty.</p>
+          </div>
+          <div className="pillars-grid reveal-stagger">
+            {[
+              { t: "Clean Beauty", d: "Free from harsh chemicals, ammonia, peroxide and parabens — only what your hair actually needs." },
+              { t: "Herbal Luxury", d: "Premium positioning, modern design and an elevated ritual — not a traditional kitchen remedy." },
+              { t: "Conscious Consumerism", d: "For consumers actively moving away from synthetic dyes toward wellness-led self-care." },
+              { t: "Wellness-Led Self-Care", d: "Hair colouring as a nourishing, restorative ritual — not damage you live with." },
+              { t: "Premium Lifestyle", d: "A modern brand for urban, millennial and Gen Z consumers who choose quality and authenticity." },
+            ].map((p, i) => (
+              <article className="pillar" key={p.t}>
+                <span className="pillar-num">0{i + 1}</span>
+                <h3>{p.t}</h3>
+                <p>{p.d}</p>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -466,7 +529,7 @@ function App() {
           <div className="about-grid">
             <div className="about-img-wrap reveal">
               <img
-                src="uploads/WhatsApp Image 2026-05-01 at 2.53.09 PM.jpeg"
+                src="uploads/lifestyle-2.53.09-PM.webp"
                 alt="Divine Leaf — inspired by nature and tradition"
                 loading="lazy" decoding="async"
                 width="600" height="750"
@@ -476,16 +539,20 @@ function App() {
             <div className="about-content reveal">
               <div className="about-eyebrow">— Our Story</div>
               <h2 id="about-title">
-                Heritage botany,<br/>bottled with <em>care.</em>
+                A modern beauty <em>movement,</em><br/>rooted in Indian heritage.
               </h2>
               <p className="about-text">
-                Divine Leaf is the story of <strong>Pure Gold &amp; Organic Henna</strong> — a brand
-                rooted in Indian tradition and crafted for the modern woman. Every leaf is
-                hand-selected, sun-dried and stone-milled to retain its full pigment and goodness.
+                Divine Leaf represents the future of conscious beauty in India. As consumers
+                consciously move away from harsh chemicals and damaging hair colour,
+                Divine Leaf emerges at the intersection of <strong>clean beauty, holistic
+                wellness and luxury self-care</strong> — for those who seek elegance,
+                authenticity and wellness-led transformation.
               </p>
               <p className="about-text">
-                No ammonia. No peroxide. No parabens. Just <strong>botanical purity</strong>,
-                a warm golden-brown tint and the quiet confidence of natural beauty.
+                Every leaf is hand-selected, sun-dried and stone-milled. No ammonia.
+                No peroxide. No parabens. Just <strong>botanical purity</strong>, a soft
+                golden herbal glow and the quiet confidence of natural beauty —
+                redefined for modern India.
               </p>
               <div className="about-stats">
                 <div>
@@ -555,20 +622,15 @@ function App() {
                 <em>Organic Golden Henna</em>
               </h2>
               <p className="product-desc" itemProp="description">
-                <em>Pure by Nature. Perfect for You.</em> A 100% organic, chemical-free henna
-                that delivers a warm golden-brown tint, deep conditioning and natural strength —
-                in a single 100g pack.
+                <em>Beyond Mehendi. Beyond Chemicals.</em> India's premium organic golden
+                brown henna — a category-defining herbal hair colour that delivers a soft
+                golden glow, deep conditioning and natural strength in a single 100g pack.
               </p>
-              <div className="product-rating"
-                itemProp="aggregateRating" itemScope
-                itemType="https://schema.org/AggregateRating">
-                <span className="stars" aria-hidden="true">★★★★★</span>
+              <div className="product-rating">
+                <span className="stars" aria-hidden="true">✦</span>
                 <span className="meta">
-                  <strong itemProp="ratingValue">4.9</strong> ·{" "}
-                  <span itemProp="reviewCount">2,847</span> reviews
+                  <strong>New Launch</strong> · Be among the first to try
                 </span>
-                <meta itemProp="bestRating" content="5" />
-                <meta itemProp="worstRating" content="1" />
               </div>
 
               <ul className="product-features">
@@ -680,31 +742,47 @@ function App() {
           </div>
         </section>
 
-        {/* ── REVIEWS ── */}
+        {/* ── EARLY ACCESS / FIRST 100 ── */}
         <section className="section-dark" id="reviews" aria-labelledby="reviews-title" style={{ paddingTop: 0 }}>
           <div className="section-head reveal">
-            <div className="eyebrow">— Voices of Divine Leaf</div>
-            <h2 id="reviews-title">What our customers <em>are saying</em></h2>
-            <p>Real women. Real reviews. Real golden tresses.</p>
+            <div className="eyebrow">— First to India</div>
+            <h2 id="reviews-title">Be among our <em>first 100</em></h2>
+            <p>We are just launching. Order today, share your transformation, and become part of the Divine Leaf founding community.</p>
           </div>
           <div className="reviews-grid reveal-stagger">
-            {[
-              { text: "My hair feels so soft and natural after using Divine Leaf Golden Henna. The tone is gorgeous and lasts weeks.", author: "Priya S.", location: "Delhi", initial: "P", stars: 5 },
-              { text: "Finally found a chemical-free henna that actually works! My greys are gone and my hair feels stronger.", author: "Meena R.", location: "Mumbai", initial: "M", stars: 5 },
-              { text: "I love how easy it is to apply and the colour lasts so long. Completely natural, no smell. Absolutely love it!", author: "Sunita K.", location: "Bangalore", initial: "S", stars: 5 },
-            ].map((r) => (
-              <article key={r.author} className="review">
-                <div className="review-stars">{"★".repeat(r.stars)}</div>
-                <p className="review-text">"{r.text}"</p>
-                <div className="review-meta">
-                  <div className="review-avatar">{r.initial}</div>
-                  <div>
-                    <div className="review-author">{r.author}</div>
-                    <div className="review-loc">{r.location}, India</div>
-                  </div>
+            <article className="review">
+              <div className="review-stars">✦</div>
+              <p className="review-text">"Try Divine Leaf, share an honest review on Instagram and tag <strong>@divineleaf.in</strong> — we'll feature your story right here."</p>
+              <div className="review-meta">
+                <div className="review-avatar">★</div>
+                <div>
+                  <div className="review-author">Founding 100 Programme</div>
+                  <div className="review-loc">Open to first customers</div>
                 </div>
-              </article>
-            ))}
+              </div>
+            </article>
+            <article className="review">
+              <div className="review-stars">✦</div>
+              <p className="review-text">"Every pack is hand-checked. Every customer gets a direct line to the founder. WhatsApp us anytime with photos, questions or feedback."</p>
+              <div className="review-meta">
+                <div className="review-avatar">✦</div>
+                <div>
+                  <div className="review-author">Founder-led care</div>
+                  <div className="review-loc">+91 98910 15404</div>
+                </div>
+              </div>
+            </article>
+            <article className="review">
+              <div className="review-stars">✦</div>
+              <p className="review-text">"30-day satisfaction guarantee. Not delighted with your golden glow? Write to us — we'll make it right, no questions asked."</p>
+              <div className="review-meta">
+                <div className="review-avatar">✓</div>
+                <div>
+                  <div className="review-author">Risk-free trial</div>
+                  <div className="review-loc">30-day promise · India</div>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -713,7 +791,7 @@ function App() {
           <div className="social-head reveal">
             <div className="eyebrow">— Join the family</div>
             <h2 id="follow-title">Follow · Like · <em>Subscribe</em></h2>
-            <p>Tips, tutorials, transformations and giveaways. Join 50,000+ Divine Leaf naturals.</p>
+            <p>Tips, tutorials, transformations and launch-day giveaways. Follow our journey from day one.</p>
           </div>
           <div className="social-cards reveal-stagger">
             <a className="social-card" href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer">
@@ -790,7 +868,7 @@ function App() {
                   <div className="brand-tag">Pure Gold &amp; Organic Henna</div>
                 </div>
               </a>
-              <p>Heritage botanical haircare from India. Hand-selected leaves, stone-milled in small batches, packed with nothing but pure plant goodness.</p>
+              <p>Luxury herbal hair colour, redefined. India's premium organic golden henna — clean beauty, herbal luxury, modern transformation. Made in India, for the world.</p>
               <div className="footer-socials">
                 <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon.Instagram /></a>
                 <a href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Icon.Facebook /></a>
@@ -821,11 +899,22 @@ function App() {
                 <li><a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer">YouTube</a></li>
               </ul>
             </div>
+            <div>
+              <div className="footer-col-title">Legal</div>
+              <ul className="footer-links">
+                <li><a href="/privacy.html">Privacy Policy</a></li>
+                <li><a href="/terms.html">Terms &amp; Conditions</a></li>
+                <li><a href="/shipping.html">Shipping Policy</a></li>
+                <li><a href="/refund.html">Refund &amp; Cancellation</a></li>
+              </ul>
+            </div>
           </div>
-          <div className="footer-tag">Natural Beauty, Naturally You</div>
+          <div className="footer-tag">Clean Beauty · Herbal Luxury · Modern Transformation</div>
           <div className="footer-bottom">
-            <span>© 2026 Divine Leaf. Pure Gold &amp; Organic Henna · Made in India.</span>
-            <span>Privacy · Terms · For external use only</span>
+            <span>© 2026 Divine Leaf · Luxury Herbal Hair Colour · Made in India.</span>
+            <span>
+              <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/shipping.html">Shipping</a> · <a href="/refund.html">Refund</a> · For external use only
+            </span>
           </div>
         </footer>
 

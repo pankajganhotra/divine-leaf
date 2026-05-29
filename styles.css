@@ -1668,6 +1668,16 @@ footer {
   .brand-name { font-size: 22px; }
 }
 
+@media (max-width: 400px) {
+  .hero { padding: 44px 16px 64px; }
+  .hero-title { font-size: clamp(40px, 13vw, 56px); }
+  .hero-meta { gap: 16px; }
+  .hero-meta-item { padding-right: 14px; }
+  .price { font-size: 38px; }
+  .promise, .about, .product, .howto, .section-dark,
+  .social-section, .contact, .ingredients { padding-left: 16px; padding-right: 16px; }
+}
+
 /* ── Ingredients (from product label) ── */
 .ingredients {
   background: var(--ivory);
@@ -1759,6 +1769,18 @@ footer {
 @media (max-width: 560px) {
   .ingredients-grid { grid-template-columns: 1fr; }
   .ingredients, .contact { padding: 64px 20px; }
+}
+
+/* ── Social rail clearance ──
+   Rail is fixed at left:16px (~54px wide incl. label) and shows >1100px.
+   Below ~1460px the centered content gutter is < rail width, so bump the
+   left padding of full-width sections to keep copy clear of the rail. */
+@media (min-width: 1101px) and (max-width: 1460px) {
+  nav[aria-label="Primary navigation"],
+  .hero, .difference, .pillars, .promise, .about, .product, .howto,
+  .section-dark, .social-section, .contact, .ingredients, footer {
+    padding-left: 72px;
+  }
 }
 
 /* ── Print ── */

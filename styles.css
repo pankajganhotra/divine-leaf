@@ -438,7 +438,7 @@ nav[aria-label="Primary navigation"] {
 }
 .hero-meta-item:last-child { border-right: 0; }
 .hero-meta-num {
-  font-family: var(--font-display); font-style: italic; font-size: 36px;
+  font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: 36px;
   color: var(--gold-bright); line-height: 1;
 }
 .hero-meta-lbl {
@@ -728,7 +728,7 @@ nav[aria-label="Primary navigation"] {
 .promise-icon svg { width: 28px; height: 28px; }
 .promise-num {
   position: absolute; top: 14px; right: 16px;
-  font-family: var(--font-display); font-style: italic; font-size: 14px;
+  font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: 13px;
   color: var(--gold); opacity: 0.6;
 }
 .promise-name {
@@ -795,7 +795,7 @@ nav[aria-label="Primary navigation"] {
   padding: 24px 0; border-top: 1px solid rgba(6,26,19,0.12); border-bottom: 1px solid rgba(6,26,19,0.12);
 }
 .about-stat-num {
-  font-family: var(--font-display); font-style: italic; font-size: 42px;
+  font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: 42px;
   color: var(--emerald-deep); line-height: 1;
 }
 .about-stat-lbl {
@@ -886,8 +886,8 @@ nav[aria-label="Primary navigation"] {
   padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
 }
 .price {
-  font-family: var(--font-display); font-style: italic;
-  font-size: 56px; color: var(--gold-bright); font-weight: 500; line-height: 1;
+  font-family: var(--font-body); font-style: normal;
+  font-size: 56px; color: var(--gold-bright); font-weight: 700; line-height: 1;
 }
 .price sup { font-size: 24px; vertical-align: super; }
 .price-old { font-size: 18px; color: var(--ivory-2); opacity: 0.6; text-decoration: line-through; }
@@ -995,7 +995,7 @@ nav[aria-label="Primary navigation"] {
   width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 18px;
   background: var(--emerald-deep); color: var(--gold-bright);
   display: grid; place-items: center;
-  font-family: var(--font-display); font-style: italic; font-size: 26px; font-weight: 600;
+  font-family: var(--font-body); font-style: normal; font-size: 24px; font-weight: 700;
   border: 1px solid var(--gold);
   position: relative;
 }
@@ -1058,7 +1058,7 @@ nav[aria-label="Primary navigation"] {
   transform: translateY(-4px);
 }
 .benefit-num {
-  font-family: var(--font-display); font-style: italic; font-size: 14px;
+  font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: 13px;
   color: var(--gold); position: absolute; top: 16px; right: 18px; opacity: 0.6;
 }
 .benefit-icon {

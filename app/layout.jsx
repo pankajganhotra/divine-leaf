@@ -1,7 +1,6 @@
 import "../styles.css";
-import { PRODUCT, PRICING, SOCIALS, CONTACT } from "@/lib/product";
-
-const SITE = "https://divineleaf.in";
+import { Analytics } from "@vercel/analytics/next";
+import { PRODUCT, PRICING, SOCIALS, CONTACT, SITE } from "@/lib/product";
 
 export const metadata = {
   metadataBase: new URL(SITE),
@@ -209,6 +208,7 @@ export default function RootLayout({ children }) {
       <body>
         <a href="#main" className="skip-link">Skip to main content</a>
         {children}
+        <Analytics />
       </body>
     </html>
   );

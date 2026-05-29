@@ -22,7 +22,7 @@ export default function Product({ activeThumb, setActiveThumb, qty, setQty, pric
             />
             <figcaption className="visually-hidden">Divine Leaf Organic Golden Henna, 100g pack</figcaption>
           </figure>
-          <div className="product-thumbs" role="list" aria-label="Product images">
+          <div className="product-thumbs" role="group" aria-label="Product images">
             {productImages.map((img, i) => (
               <button
                 key={i}

@@ -1,8 +1,22 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PRODUCT, genOrderId } from "@/lib/product";
 
+const RZ_SRC = "https://checkout.razorpay.com/v1/checkout.js";
+
+/* Load checkout.js once, on demand. Avoids shipping ~194KiB to every visitor. */
+function loadRazorpay() {
+  if (typeof window === "undefined") return;
+  if (window.Razorpay || document.querySelector(`script[src="${RZ_SRC}"]`)) return;
+  const s = document.createElement("script");
+  s.src = RZ_SRC;
+  s.async = true;
+  document.body.appendChild(s);
+}
+
 export default function RazorpayModal({ totals, rzKey, onClose, onSuccess }) {
+  useEffect(() => { loadRazorpay(); }, []);
+
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [orderId] = useState(genOrderId);

@@ -61,8 +61,12 @@ export default function Header({ totalCartQty, mobileMenuOpen, setMobileMenuOpen
         </div>
       </nav>
 
-      <div className={`mobile-menu-backdrop ${mobileMenuOpen ? "open" : ""}`} onClick={() => setMobileMenuOpen(false)}></div>
-      <aside className={`mobile-menu ${mobileMenuOpen ? "open" : ""}`} aria-label="Mobile navigation" aria-hidden={!mobileMenuOpen}>
+      <div className={`mobile-menu-backdrop ${mobileMenuOpen ? "open" : ""}`} onClick={() => setMobileMenuOpen(false)} aria-hidden="true"></div>
+      <aside
+        className={`mobile-menu ${mobileMenuOpen ? "open" : ""}`}
+        aria-label="Mobile navigation"
+        {...(!mobileMenuOpen ? { inert: "" } : {})}
+      >
         <div className="mobile-menu-head">
           <div>
             <div className="brand-name">Divine Leaf</div>

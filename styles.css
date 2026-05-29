@@ -1195,9 +1195,10 @@ nav[aria-label="Primary navigation"] {
 }
 .contact-grid {
   position: relative; z-index: 1;
-  max-width: 1080px; margin: 0 auto;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  max-width: 1180px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
 }
+.contact-card .contact-value { font-size: 19px; word-break: break-word; }
 .contact-card {
   text-align: center; padding: 36px 24px;
   border: 1px solid rgba(6,26,19,0.12);
@@ -1665,6 +1666,99 @@ footer {
   .assurances { grid-template-columns: 1fr; }
   .brand-emblem { width: 40px; height: 40px; }
   .brand-name { font-size: 22px; }
+}
+
+/* ── Ingredients (from product label) ── */
+.ingredients {
+  background: var(--ivory);
+  color: var(--ink);
+  padding: 110px 36px;
+  position: relative;
+}
+.ingredients::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: var(--noise); opacity: 0.3; mix-blend-mode: multiply; pointer-events: none;
+}
+.ingredients .howto-head { position: relative; z-index: 1; }
+.ingredients-grid {
+  position: relative; z-index: 1;
+  max-width: var(--maxw); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  list-style: none; padding: 0;
+}
+.ingredient {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 24px 22px;
+  background: var(--paper);
+  border: 1px solid rgba(6,26,19,0.12);
+  transition: all 0.3s ease;
+}
+.ingredient:hover { border-color: var(--gold-deep); transform: translateY(-3px); }
+.ingredient-leaf {
+  flex: none; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--emerald-deep); color: var(--gold-bright);
+  border: 1px solid var(--gold);
+}
+.ingredient-leaf svg { width: 20px; height: 20px; }
+.ingredient h3 {
+  font-family: var(--font-display); font-weight: 600; font-size: 20px;
+  color: var(--emerald-deep); margin-bottom: 4px;
+}
+.ingredient p { font-size: 13px; color: var(--ink-mute); line-height: 1.5; font-weight: 400; }
+.ingredients-badges {
+  position: relative; z-index: 1;
+  max-width: var(--maxw); margin: 40px auto 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+}
+.ing-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--gold-ink);
+}
+.ing-badge svg { color: var(--gold-deep); }
+
+/* ── Product ingredients line ── */
+.product-ingredients {
+  margin: 18px 0 4px;
+  font-size: 13.5px; line-height: 1.6; color: var(--ink-mute);
+  padding: 14px 16px;
+  border-left: 2px solid var(--line-strong);
+  background: rgba(201,166,97,0.06);
+}
+.product-ingredients strong { color: var(--emerald-deep); font-weight: 600; }
+
+/* ── How-to safety / patch-test note ── */
+.howto-safety {
+  max-width: 900px; margin: 48px auto 0;
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 22px 26px;
+  background: rgba(156,125,61,0.1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+}
+.howto-safety-icon {
+  flex: none; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--emerald-deep); color: var(--gold-bright);
+  border: 1px solid var(--gold);
+}
+.howto-safety-icon svg { width: 22px; height: 22px; }
+.howto-safety p {
+  font-size: 14px; line-height: 1.6; color: var(--emerald-deep);
+  font-family: var(--font-body); font-weight: 400; margin: 0;
+}
+.howto-safety strong { color: var(--gold-ink); font-weight: 700; }
+
+@media (max-width: 980px) {
+  .ingredients-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .ingredients-grid { grid-template-columns: 1fr; }
+  .ingredients, .contact { padding: 64px 20px; }
 }
 
 /* ── Print ── */

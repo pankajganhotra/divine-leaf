@@ -1,6 +1,8 @@
 .vercel
 node_modules
 .next
+.next-*
+.taste-skill
 out
 .env*.local
 data

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { hasDatabase } from "@/lib/db";
 import { quote } from "@/lib/pricing";
-import { createOrder, attachRzOrder, appendEvent } from "@/lib/orders";
+import { createOrder, newOrderId, orderIdTaken } from "@/lib/orders";
 import { razorpayConfigured, createRzOrder } from "@/lib/razorpay";
 
 export const runtime = "nodejs";
@@ -50,36 +50,43 @@ export async function POST(req) {
     return NextResponse.json({ error: "Please check the highlighted fields.", fields }, { status: 422 });
   }
 
-  let order;
+  const fail = (status, error, code) => NextResponse.json({ error, code }, { status });
+
+  let id;
   try {
-    order = await createOrder(c, q);
+    id = newOrderId();
+    if (await orderIdTaken(id)) id = newOrderId(); // 31^6 space; one retry is plenty
   } catch (e) {
     console.error("checkout: db", e);
-    return NextResponse.json({ error: "We couldn't start your order. Please try again." }, { status: 500 });
+    return fail(500, "We couldn't start your order. Please try again.");
   }
 
+  let rz;
   try {
-    const rz = await createRzOrder({
+    rz = await createRzOrder({
       amount: q.total,
-      receipt: order.id,
-      notes: { order_id: order.id, name: c.name, phone: c.phone, pincode: c.pincode },
-    });
-    await attachRzOrder(order.id, rz.id);
-    return NextResponse.json({
-      id: order.id,
-      rzOrderId: rz.id,
-      amount: q.total,
-      currency: "INR",
-      keyId: process.env.RAZORPAY_KEY_ID,
-      totals: { subtotal: q.subtotal, shipping: q.shipping, total: q.total },
-      prefill: { name: c.name, email: c.email, contact: c.phone },
+      receipt: id,
+      notes: { order_id: id, name: c.name, phone: c.phone, pincode: c.pincode },
     });
   } catch (e) {
     console.error("checkout: razorpay", e.status, e.message);
-    await appendEvent(order.id, "razorpay_error", { status: e.status || null, message: e.message }).catch(() => {});
-    return NextResponse.json(
-      { error: "The payment gateway didn't respond. Please try again in a minute, or order on WhatsApp.", code: "GATEWAY" },
-      { status: 502 }
-    );
+    return fail(502, "The payment gateway didn't respond. Please try again in a minute, or order on WhatsApp.", "GATEWAY");
   }
+
+  try {
+    await createOrder(id, rz.id, c, q);
+  } catch (e) {
+    console.error("checkout: db insert", e);
+    return fail(500, "We couldn't save your order. You have not been charged. Please try again.");
+  }
+
+  return NextResponse.json({
+    id,
+    rzOrderId: rz.id,
+    amount: q.total,
+    currency: "INR",
+    keyId: process.env.RAZORPAY_KEY_ID,
+    totals: { subtotal: q.subtotal, shipping: q.shipping, total: q.total },
+    prefill: { name: c.name, email: c.email, contact: c.phone },
+  });
 }

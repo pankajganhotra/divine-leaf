@@ -4,8 +4,9 @@
 
 1. Visitor fills in their details in the checkout window and presses **Pay**.
 2. `POST /api/checkout` validates the details, prices the order **on the server** from the quantity
-   (`lib/pricing.js` → `PRICING` in `lib/product.js`), saves it in Postgres as *Awaiting payment*
-   with an order number like `DL-7KQ2MX`, and creates a Razorpay order for that exact amount.
+   (`lib/pricing.js` → `PRICING` in `lib/product.js`), creates a Razorpay order for that exact
+   amount with an order number like `DL-7KQ2MX` as the receipt, and then saves it in Postgres as
+   *Awaiting payment*. If Razorpay refuses, nothing is saved.
 3. Razorpay Checkout opens with that Razorpay order. On success the browser posts the result to
    `POST /api/checkout/verify`, which checks Razorpay's HMAC signature and marks the order **Paid**.
 4. Razorpay also calls `POST /api/razorpay/webhook`. This catches payments where the visitor closed

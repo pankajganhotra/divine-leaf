@@ -1,50 +1,67 @@
-import { Icon } from "@/components/Icon";
-import { SOCIALS, CONTENT } from "@/lib/product";
+"use client";
+import { useEffect, useState } from "react";
+import { CONTACT, CONTENT, SOCIALS } from "@/lib/product";
+import { PHOTO_CREDITS } from "@/lib/credits";
+
+function useIndiaTime() {
+  const [t, setT] = useState("");
+  useEffect(() => {
+    const f = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+    const tick = () => setT(f.format(new Date()));
+    tick();
+    const id = setInterval(tick, 30000);
+    return () => clearInterval(id);
+  }, []);
+  return t;
+}
 
 export default function Footer() {
+  const time = useIndiaTime();
+  const year = new Date().getFullYear();
   return (
-    <footer>
-      <div className="footer-grid">
-        <div className="footer-brand">
-          <a className="brand" href="#main" aria-label="Divine Leaf home">
-            <div className="brand-emblem" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M16 4c6 0 10 4 10 10s-4 14-10 14S6 22 6 14 10 4 16 4Z" stroke="currentColor" strokeWidth="1.2" />
-                <path d="M16 6v22M16 12c-2 1-4 3-5 5M16 12c2 1 4 3 5 5" stroke="currentColor" strokeWidth="1" opacity="0.7" />
-              </svg>
-            </div>
-            <div className="brand-text">
-              <div className="brand-name">Divine Leaf</div>
-              <div className="brand-tag">Pure Gold &amp; Organic Henna</div>
-            </div>
-          </a>
-          <p>Luxury herbal hair colour, redefined. India's premium organic golden henna — clean beauty, herbal luxury, modern transformation. Made in India, for the world.</p>
-          <div className="footer-socials">
-            <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon.Instagram /></a>
-            <a href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Icon.Facebook /></a>
-            <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Icon.YouTube /></a>
-          </div>
+    <footer className="foot" data-field="emerald">
+      <div className="foot-board">
+        <div className="ft ft-state">
+          <p className="ft-big">Organic golden henna, ground and packed in India.</p>
+          <p className="ft-small">© {year} Divine Leaf. For external use only.</p>
         </div>
-        {CONTENT.footerCols.map((col) => (
-          <div key={col.title}>
-            <div className="footer-col-title">{col.title}</div>
-            <ul className="footer-links">
-              {col.links.map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <nav className="ft ft-nav" aria-label="Footer">
+          {CONTENT.nav.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+          <a href="/shipping.html">Shipping</a>
+          <a href="/refund.html">Refunds</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+        </nav>
+        <div className="ft ft-time">
+          <p>India{time ? `, ${time}` : ""}</p>
+          <p className="ft-small">{CONTACT.hours}</p>
+          <p className="ft-social">
+            <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>{" "}
+            <a href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>{" "}
+            <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
+          </p>
+        </div>
+        <div className="ft ft-mail">
+          <a href={CONTACT.email.href}>{CONTACT.email.label}</a>
+        </div>
+        <div className="ft ft-word" aria-hidden="true">divine leaf</div>
+        <a className="ft ft-go" href={CONTACT.whatsapp.href} target="_blank" rel="noopener noreferrer">
+          <span>Order on WhatsApp</span>
+          <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+            <path d="M10 38 38 10M16 10h22v22" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="square" />
+          </svg>
+        </a>
       </div>
-      <div className="footer-tag">Clean Beauty · Herbal Luxury · Modern Transformation</div>
-      <div className="footer-bottom">
-        <span>© 2026 Divine Leaf · Luxury Herbal Hair Colour · Made in India.</span>
-        <span>
-          <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/shipping.html">Shipping</a> · <a href="/refund.html">Refund</a> · For external use only
-        </span>
-      </div>
+      {PHOTO_CREDITS.length > 0 && (
+        <p className="foot-credits">
+          Plant photographs: {PHOTO_CREDITS.map((c, i) => (
+            <span key={c.file}>
+              {i > 0 && "; "}
+              <a href={c.page} target="_blank" rel="noopener noreferrer">{c.subject}</a> by {c.creator}, {c.licence}
+            </span>
+          ))}.
+        </p>
+      )}
     </footer>
   );
 }

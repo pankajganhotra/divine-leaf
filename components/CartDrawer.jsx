@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useRef } from "react";
 import { PRODUCT, PRICING } from "@/lib/product";
 
 const { shippingThreshold: SHIPPING_THRESHOLD, shippingCost: SHIPPING_COST } = PRICING;
@@ -7,46 +8,56 @@ export default function CartDrawer({ open, cart, price, onClose, onUpdateQty, on
   const subtotal = cart.reduce((s, i) => s + i.qty * price, 0);
   const shipping = subtotal >= SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
   const total = subtotal + shipping;
-  const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
 
   return (
     <>
-      <div className={`cart-overlay ${open ? "open" : ""}`} onClick={onClose}></div>
-      <div className={`cart-drawer ${open ? "open" : ""}`}>
+      <div className={`cart-overlay ${open ? "open" : ""}`} onClick={onClose} aria-hidden="true"></div>
+      <aside
+        className={`cart-drawer ${open ? "open" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bag-title"
+        {...(!open ? { inert: "" } : {})}
+      >
         <div className="cart-drawer-header">
-          <div className="cart-drawer-title">
-            🛒 Your Cart
-            {totalQty > 0 && <div className="cart-drawer-count">{totalQty}</div>}
-          </div>
-          <button className="cart-drawer-close" onClick={onClose}>✕</button>
+          <h2 id="bag-title" className="cart-drawer-title">Your bag</h2>
+          <button ref={closeRef} type="button" className="cart-drawer-close" onClick={onClose}>Close</button>
         </div>
 
         <div className="cart-drawer-body">
           {cart.length === 0 ? (
             <div className="cart-empty">
-              <div className="cart-empty-icon">🌿</div>
-              <div className="cart-empty-text">Your cart is empty</div>
-              <div className="cart-empty-sub">Add some organic goodness to get started!</div>
+              <p className="cart-empty-text">Your bag is empty.</p>
+              <button type="button" className="btn btn-ink" onClick={onClose}>Back to the shop</button>
             </div>
           ) : (
             cart.map((item, idx) => (
-              <div key={idx} className="cart-item">
+              <div key={item.id} className="cart-item">
                 <div className="cart-item-img">
-                  <img src={PRODUCT.img} alt={PRODUCT.name} />
+                  <img src={PRODUCT.img} alt="" width="80" height="100" />
                 </div>
                 <div className="cart-item-details">
-                  <div className="cart-item-name">{PRODUCT.name}</div>
-                  <div className="cart-item-meta">{PRODUCT.meta}</div>
+                  <p className="cart-item-name">{PRODUCT.name}</p>
+                  <p className="cart-item-meta">{PRODUCT.meta}</p>
                   <div className="cart-item-qty-row">
-                    <div className="cart-item-qty">
-                      <button className="cart-item-qty-btn" onClick={() => onUpdateQty(idx, item.qty - 1)}>−</button>
-                      <div className="cart-item-qty-num">{item.qty}</div>
-                      <button className="cart-item-qty-btn" onClick={() => onUpdateQty(idx, item.qty + 1)}>+</button>
+                    <div className="qty qty-sm" role="group" aria-label="Quantity">
+                      <button type="button" onClick={() => onUpdateQty(idx, item.qty - 1)} aria-label="One pack fewer">−</button>
+                      <output aria-live="polite">{item.qty}</output>
+                      <button type="button" onClick={() => onUpdateQty(idx, item.qty + 1)} aria-label="One pack more" disabled={item.qty >= 20}>+</button>
                     </div>
-                    <div className="cart-item-price">₹{(item.qty * price).toFixed(0)}</div>
+                    <p className="cart-item-price">₹{item.qty * price}</p>
                   </div>
+                  <button type="button" className="cart-item-remove" onClick={() => onRemove(idx)}>Remove</button>
                 </div>
-                <button className="cart-item-remove" onClick={() => onRemove(idx)} title="Remove">×</button>
               </div>
             ))
           )}
@@ -54,31 +65,23 @@ export default function CartDrawer({ open, cart, price, onClose, onUpdateQty, on
 
         {cart.length > 0 && (
           <div className="cart-drawer-footer">
-            <div className="cart-subtotal-row">
-              <div className="cart-subtotal-label">Subtotal</div>
-              <div className="cart-subtotal-val">₹{subtotal.toFixed(0)}</div>
-            </div>
-            <div className="cart-shipping-note">
-              {shipping === 0 ? (
-                "✅ Free shipping applied!"
-              ) : (
-                <>Add <span>₹{(SHIPPING_THRESHOLD - subtotal).toFixed(0)}</span> more for free shipping</>
-              )}
-            </div>
-            <button className="btn-razorpay" onClick={() => onCheckout({ subtotal, shipping, total })}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>
-              Proceed to Pay — ₹{total.toFixed(0)}
-              <span className="razorpay-logo">via Razorpay</span>
+            <dl className="cart-sums">
+              <div><dt>Subtotal</dt><dd>₹{subtotal}</dd></div>
+              <div><dt>Delivery</dt><dd>{shipping === 0 ? "Free" : `₹${shipping}`}</dd></div>
+              <div className="cart-total"><dt>Total</dt><dd>₹{total}</dd></div>
+            </dl>
+            <p className="cart-shipping-note">
+              {shipping === 0
+                ? "Delivery is free on this order."
+                : `Add ₹${SHIPPING_THRESHOLD - subtotal} more for free delivery.`}
+            </p>
+            <button type="button" className="btn btn-gold btn-wide" onClick={() => onCheckout({ subtotal, shipping, total })}>
+              Checkout, ₹{total}
             </button>
-            <button className="btn-continue-shop" onClick={onClose}>← Continue Shopping</button>
-            <div className="cart-secure-row">
-              <div className="cart-secure-item">🔒 SSL Secure</div>
-              <div className="cart-secure-item">🏦 UPI / Cards / NetBanking</div>
-              <div className="cart-secure-item">↩ 30-day returns</div>
-            </div>
+            <p className="cart-secure">Paid securely through Razorpay: UPI, cards, net banking and wallets.</p>
           </div>
         )}
-      </div>
+      </aside>
     </>
   );
 }

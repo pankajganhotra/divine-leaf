@@ -4,10 +4,10 @@ export default function Faq() {
   return (
     <section className="faq" id="questions" data-field="gold" aria-labelledby="faq-title">
       <div className="faq-head f-gold">
-        <h2 id="faq-title" className="display-2" data-reveal>Questions</h2>
+        <h2 id="faq-title" className="display-2">Questions</h2>
       </div>
       {CONTENT.faq.map((item, i) => (
-        <div key={item.q} className={`faq-band ${i % 2 ? "f-bone2" : "f-bone"}`} data-field={i % 2 ? "bone2" : "bone"} data-reveal>
+        <div key={item.q} className={`faq-band ${i % 2 ? "f-bone2" : "f-bone"}`} data-field={i % 2 ? "bone2" : "bone"}>
           <h3 className="faq-q">{item.q}</h3>
           <p className="faq-a">
             {item.a}

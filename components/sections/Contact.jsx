@@ -25,11 +25,13 @@ export default function Contact() {
         </div>
       </div>
       <div className="contact-in">
-        <h2 id="contact-title" className="h2" data-reveal>Ask us anything</h2>
-        <p className="contact-sub" data-reveal>
-          Shade worries, a stuck order, how much for your hair length: write or call. A person answers, {CONTACT.hours.toLowerCase()}.
-        </p>
-        <ul className="contact-cells" data-reveal>
+        <div className="contact-head">
+          <h2 id="contact-title" className="h2">Ask us anything</h2>
+          <p className="contact-sub">
+            Shade worries, a stuck order, how much for your hair length: write or call. A person answers, {CONTACT.hours.toLowerCase()}.
+          </p>
+        </div>
+        <ul className="contact-cells">
           {cells.map((c) => (
             <li key={c.tag}>
               <a href={c.href} {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>

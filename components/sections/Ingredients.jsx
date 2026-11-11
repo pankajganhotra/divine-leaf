@@ -11,8 +11,8 @@ export default function Ingredients() {
   return (
     <section className="plants" id="ingredients" data-field="leaf" aria-labelledby="ingredients-title">
       <div className="plants-list">
-        <h2 id="ingredients-title" className="h2" data-reveal>Seven plants. Nothing else.</h2>
-        <ul data-reveal>
+        <h2 id="ingredients-title" className="h2">Seven plants. Nothing else.</h2>
+        <ul>
           {items.map((it, i) => (
             <li key={it.n}>
               <button
@@ -29,9 +29,9 @@ export default function Ingredients() {
             </li>
           ))}
         </ul>
-        <p className="plants-foot" data-reveal>Dried, powdered and packed in India. Net weight 100g.</p>
+        <p className="plants-foot">Dried, powdered and packed in India. Net weight 100g.</p>
       </div>
-      <figure className="plants-pic" data-reveal>
+      <figure className="plants-pic">
         <img key={cur.img} src={cur.img} alt={cur.n} width="1200" height="1200" loading="lazy" decoding="async" />
         <figcaption>{cur.n}</figcaption>
       </figure>

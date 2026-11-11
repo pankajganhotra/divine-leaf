@@ -39,7 +39,7 @@ function useReveal() {
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0, rootMargin: "0px 0px 12% 0px" }
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();

@@ -51,7 +51,7 @@ export default function Hero({ onBuy }) {
           preload="metadata"
           aria-label="Henna leaves, hibiscus, amla and aloe falling into golden henna powder, then golden-brown hair"
         />
-        <figcaption>From leaf and flower to golden brown.</figcaption>
+        <figcaption className="sr-only">From leaf and flower to golden brown.</figcaption>
       </figure>
     </section>
   );

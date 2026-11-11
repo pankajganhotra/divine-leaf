@@ -18,16 +18,12 @@ export default function CartDrawer({ open, cart, price, onClose, onUpdateQty, on
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
+  if (!open) return null;
+
   return (
     <>
-      <div className={`cart-overlay ${open ? "open" : ""}`} onClick={onClose} aria-hidden="true"></div>
-      <aside
-        className={`cart-drawer ${open ? "open" : ""}`}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="bag-title"
-        {...(!open ? { inert: "" } : {})}
-      >
+      <div className="cart-overlay" onClick={onClose} aria-hidden="true"></div>
+      <aside className="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-title">
         <div className="cart-drawer-header">
           <h2 id="bag-title" className="cart-drawer-title">Your bag</h2>
           <button ref={closeRef} type="button" className="cart-drawer-close" onClick={onClose}>Close</button>

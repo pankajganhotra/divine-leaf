@@ -46,10 +46,10 @@ export default function Ritual() {
   return (
     <section className="ritual" id="ritual" data-field="bone" aria-labelledby="ritual-title">
       <div className="ritual-stage">
-        <h2 id="ritual-title" className="h2 ritual-title" data-reveal>An afternoon, start to rinse</h2>
+        <h2 id="ritual-title" className="h2 ritual-title">An afternoon, start to rinse</h2>
         <ol className="ritual-steps">
           {PRODUCT.ritual.map((s, i) => (
-            <li key={s.title} className={`step step-${i + 1}`} data-reveal>
+            <li key={s.title} className={`step step-${i + 1}`}>
               <div className={`step-tile f-${FIELDS[i]}`} aria-hidden="true">
                 <span className="step-time">{s.time}</span>
               </div>
@@ -60,7 +60,7 @@ export default function Ritual() {
         </ol>
       </div>
 
-      <div className="planner" data-reveal>
+      <div className="planner">
         <div className="planner-in">
           <h3 className="h3">Plan your afternoon</h3>
           <label className="planner-label" htmlFor="soak-start">I will start soaking at</label>

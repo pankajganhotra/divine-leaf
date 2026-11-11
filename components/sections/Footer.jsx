@@ -57,7 +57,8 @@ export default function Footer() {
           Plant photographs: {PHOTO_CREDITS.map((c, i) => (
             <span key={c.file}>
               {i > 0 && "; "}
-              <a href={c.page} target="_blank" rel="noopener noreferrer">{c.subject}</a> by {c.creator}, {c.licence}
+              <a href={c.page} target="_blank" rel="noopener noreferrer">{c.subject}</a> by {c.creator},{" "}
+              <a href={c.licenceUrl} target="_blank" rel="noopener noreferrer">{c.licence}</a>
             </span>
           ))}.
         </p>

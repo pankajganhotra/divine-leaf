@@ -1,1 +1,0 @@
-{"BUTTON.btn-nav btn-nav-cart none":"Cart"}

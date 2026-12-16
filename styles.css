@@ -1511,3 +1511,10 @@ footer { color: #e8dcc4 !important; }
   font-variant-numeric: lining-nums !important;
   font-weight: 700 !important;
 }
+
+/* TVC-55 contrast (WCAG AA 4.5:1) */
+.nav-logo-sub { color: #8a5a17 !important; }
+.section-eyebrow { color: #8a5a17 !important; }
+.section-wrap.dark .section-eyebrow, .why-section .section-eyebrow, .dark .section-eyebrow { color: var(--gold-light) !important; }
+.why-slider-hint { color: #c2b89c !important; }
+.footer-bottom { color: #c2b89c !important; }

@@ -1,0 +1,2 @@
+390 {"DIV.gold-divider-icon|✦":"2.22","SPAN.stars|★★★★★":"2.56","DIV.review-stars|★★★★★":"2.76"}
+1280 {"DIV.gold-divider-icon|✦":"2.22","SPAN.stars|★★★★★":"2.56","DIV.review-stars|★★★★★":"2.76"}

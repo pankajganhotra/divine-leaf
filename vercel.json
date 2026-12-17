@@ -1,1 +1,2 @@
-{"framework": null}
+{"git": {"deploymentEnabled": {"**": false, "main": true}},
+  "framework": null}

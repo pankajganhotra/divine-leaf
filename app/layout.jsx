@@ -214,7 +214,7 @@ export default function RootLayout({ children }) {
       <body>
         <a href="#main" className="skip-link">Skip to main content</a>
         {children}
-        <Analytics />
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
   );

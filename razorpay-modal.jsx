@@ -21,11 +21,21 @@ window.RazorpayModal = function RazorpayModal({ totals, rzKey, onClose, onSucces
     return e;
   }
 
+  // Without a real Razorpay key no payment can be taken, so the order goes to the shop on WhatsApp instead.
+  const canPay = Boolean(rzKey && !rzKey.includes('YourKey'));
+  const waLink = 'https://wa.me/919643155992?text=' + encodeURIComponent(
+    `Hello Divine Leaf, I would like to order ${Math.round(totals.subtotal / PRODUCT.price)} x ${PRODUCT.name}. Total: ₹${totals.total.toFixed(0)}\n` +
+    `Name: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\n` +
+    `Address: ${form.address}, ${form.city} - ${form.pincode}`);
+
   function openRazorpay() {
     const e=validate();
     if(Object.keys(e).length){ setErrs(e); return; }
 
-    if(window.Razorpay && rzKey && !rzKey.includes('YourKey')) {
+    if(!canPay) {
+      window.open(waLink, '_blank', 'noopener');
+      setStep(3);
+    } else if(window.Razorpay) {
       const options = {
         key: rzKey,
         amount: Math.round(totals.total * 100),
@@ -52,8 +62,7 @@ window.RazorpayModal = function RazorpayModal({ totals, rzKey, onClose, onSucces
       rz.on('payment.failed', ()=>{ setLoading(false); });
       rz.open();
     } else {
-      setLoading(true);
-      setTimeout(()=>{ setLoading(false); setStep(2); }, 2200);
+      alert('The payment window could not load. You have not been charged. Please check your connection and try again.');
     }
   }
 
@@ -64,9 +73,9 @@ window.RazorpayModal = function RazorpayModal({ totals, rzKey, onClose, onSucces
       <div className="rz-modal">
         <div className="rz-modal-header">
           <div className="rz-modal-title">
-            {step===2 ? '✅ Payment Successful' : '🔒 Secure Checkout'}
+            {step===2 ? '✅ Payment Successful' : step===3 ? 'Finish on WhatsApp' : '🔒 Secure Checkout'}
           </div>
-          {step<2 && <button className="rz-modal-close" onClick={onClose}>✕</button>}
+          {step!==2 && <button className="rz-modal-close" onClick={onClose}>✕</button>}
         </div>
         <div className="rz-modal-body">
 
@@ -154,10 +163,18 @@ window.RazorpayModal = function RazorpayModal({ totals, rzKey, onClose, onSucces
                     Processing Payment…
                   </span>
                 ) : (
-                  <>Pay ₹{totals.total.toFixed(0)} via Razorpay</>
+                  canPay ? <>Pay ₹{totals.total.toFixed(0)} via Razorpay</> : <>Order on WhatsApp</>
                 )}
               </button>
-              <div className="rz-powered">Powered by <strong>Razorpay</strong> · Your payment is 100% secure</div>
+              <div className="rz-powered">{canPay ? <>Powered by <strong>Razorpay</strong> · Your payment is 100% secure</> : <>You pay only after Divine Leaf confirms your order.</>}</div>
+            </div>
+          )}
+
+          {step===3 && (
+            <div className="success-screen">
+              <div className="success-title">Send the message to place your order</div>
+              <div className="success-sub">Your details are filled in on WhatsApp. Nothing is ordered or charged until you send it and Divine Leaf replies.</div>
+              <a className="btn-primary" href={waLink} target="_blank" rel="noopener">Open WhatsApp</a>
             </div>
           )}
 

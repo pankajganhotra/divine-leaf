@@ -1,0 +1,31 @@
+# Divine Leaf — robots.txt
+# https://divineleaf.in/
+
+User-agent: *
+Allow: /
+Disallow: /.vercel/
+
+# AI scrapers — opt out (remove these blocks if you want LLM training inclusion)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+# Sitemap
+Sitemap: https://divineleaf.in/sitemap.xml

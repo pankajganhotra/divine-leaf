@@ -1,2 +1,3 @@
-{"git": {"deploymentEnabled": {"**": false, "main": true}},
-  "framework": null}
+{
+  "framework": "nextjs"
+}

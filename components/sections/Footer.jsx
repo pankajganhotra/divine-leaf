@@ -1,4 +1,4 @@
-import { CONTACT, SOCIALS } from "@/lib/product";
+import { CONTACT, CONTENT, SOCIALS } from "@/lib/product";
 import { PHOTO_CREDITS } from "@/lib/credits";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" };
@@ -15,7 +15,7 @@ export default function Footer() {
           <a href="/#shop">All products</a>
           <a href="/#ritual">How to use henna</a>
           <a href="/#ingredients">Ingredients</a>
-          <a href="/#questions">Questions</a>
+          {CONTENT.faq.length > 0 && <a href="/#questions">Questions</a>}
         </nav>
         <nav aria-label="Policies">
           <a href="/shipping.html">Shipping</a>

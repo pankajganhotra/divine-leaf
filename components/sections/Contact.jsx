@@ -7,7 +7,6 @@ const STRIP = [
   { src: "/uploads/plants/hibiscus.webp", alt: "Red hibiscus", r: "r34" },
   { src: "/uploads/plants/henna-powder.webp", alt: "Henna powder", r: "r11" },
   { src: "/uploads/plants/shikakai.webp", alt: "Shikakai pods", r: "r32" },
-  { src: "/uploads/product-pack.webp", alt: "Divine Leaf box", r: "r34" },
   { src: "/uploads/plants/fenugreek.webp", alt: "Fenugreek seeds", r: "r11" },
   { src: "/uploads/plants/brahmi.webp", alt: "Brahmi", r: "r32" },
   { src: "/uploads/plants/aloe.webp", alt: "Aloe vera", r: "r34" },

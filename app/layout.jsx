@@ -80,7 +80,7 @@ function jsonLd() {
         areaServed: { "@type": "Country", name: "India" },
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "+91-9289996638",
+          telephone: "+91-9891015404",
           email: "support@divineleaf.in",
           contactType: "customer service",
           areaServed: "IN",
@@ -102,7 +102,6 @@ function jsonLd() {
         name: PRODUCT.name,
         image: [
           `${SITE}/uploads/divine-leaf-golden-poster.webp`,
-          `${SITE}/uploads/product-pack.webp`,
           `${SITE}/uploads/divine-leaf-poster-2.webp`,
         ],
         description:
@@ -210,6 +209,7 @@ export default function RootLayout({ children }) {
         <a href="#main" className="skip-link">Skip to main content</a>
         {children}
         {process.env.VERCEL_ENV === "production" && <Analytics />}
+        {process.env.VERCEL_ENV === "production" && <script defer src="/_vercel/speed-insights/script.js" />}
       </body>
     </html>
   );

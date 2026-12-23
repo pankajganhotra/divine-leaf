@@ -21,7 +21,7 @@ function Item({ p, onSelect, onAdd }) {
           <strong>{rupees(Math.round(p.price * 100))}</strong>
           {p.mrp && <span>M.R.P. <s>{rupees(p.mrp * 100)}</s></span>}
         </p>
-        <button type="button" className="btn btn-line" onClick={() => onAdd(p.id)} aria-label={`Add to bag: ${p.name}`}>Add to bag</button>
+        <button type="button" className="btn btn-line" onClick={() => onAdd(p.id)} disabled={!p.inStock} aria-label={`${p.inStock ? "Add to bag" : "Sold out"}: ${p.name}`}>{p.inStock ? "Add to bag" : "Sold out"}</button>
       </div>
     </li>
   );

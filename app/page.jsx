@@ -1,7 +1,6 @@
 import Landing from "@/components/Landing";
-import { razorpayConfigured } from "@/lib/razorpay";
-import { hasDatabase } from "@/lib/db";
+import cms from "@/lib/cms";
 
 export default function Page() {
-  return <Landing canPayOnline={razorpayConfigured() && hasDatabase()} />;
+  return <Landing canPayOnline={cms.payOnline} />;
 }

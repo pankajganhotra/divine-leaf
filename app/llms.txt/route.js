@@ -1,6 +1,6 @@
 import { PRODUCTS } from "@/lib/catalogue";
 import { CONTACT, CONTENT, SITE } from "@/lib/product";
-import { SHIPPING, rupees } from "@/lib/pricing";
+import { DELIVERY_OFFER, SHIPPING, rupees } from "@/lib/pricing";
 
 export const dynamic = "force-static";
 
@@ -15,7 +15,7 @@ ${PRODUCTS.map((p) => `- [${p.name}, ${p.size}](${SITE}/products/${p.id}): ${rup
 
 ## Ordering and delivery
 - Order at ${SITE}. Delivered across India in two to seven working days.
-- Delivery is free from ₹${SHIPPING.freeFrom}; below that it costs ₹${SHIPPING.cost}.
+- ${DELIVERY_OFFER}${SHIPPING.freeFrom === null ? "" : `; below that it costs ₹${SHIPPING.cost}`}.
 - WhatsApp and phone: ${CONTACT.phone.label}, ${CONTACT.hours}. Email: ${CONTACT.email.label}.
 
 ## Questions about the henna

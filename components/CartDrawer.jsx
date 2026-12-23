@@ -66,7 +66,7 @@ export default function CartDrawer({ open, cart, canPayOnline, onClose, onUpdate
             <p className="cart-shipping-note">
               {order.shipping === 0
                 ? "Delivery is free on this order."
-                : `Add ${rupees(SHIPPING.freeFrom * 100 - order.subtotal)} more for free delivery.`}
+                : SHIPPING.freeFrom !== null && `Add ${rupees(SHIPPING.freeFrom * 100 - order.subtotal)} more for free delivery.`}
             </p>
             <button type="button" className="btn btn-gold btn-wide" onClick={onCheckout}>
               Checkout, {rupees(order.total)}

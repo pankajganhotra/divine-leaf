@@ -42,6 +42,7 @@ export default function Footer() {
           </p>
         </div>
         <div className="ft ft-mail">
+          <a href={CONTACT.phone.href}>{CONTACT.phone.label}</a>
           <a href={CONTACT.email.href}>{CONTACT.email.label}</a>
         </div>
         <div className="ft ft-word" aria-hidden="true">divine leaf</div>

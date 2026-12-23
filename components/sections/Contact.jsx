@@ -27,7 +27,7 @@ export default function Contact() {
         <div className="contact-head">
           <h2 id="contact-title" className="h2">Ask us anything</h2>
           <p className="contact-sub">
-            Shade worries, a stuck order, how much for your hair length: write or call. A person answers, {CONTACT.hours.toLowerCase()}.
+            Shade worries, a stuck order, how much for your hair length: write or call. A person answers, {CONTACT.hours}.
           </p>
         </div>
         <ul className="contact-cells">

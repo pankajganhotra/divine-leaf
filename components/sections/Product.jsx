@@ -9,9 +9,9 @@ export default function Product({ product: p, onBuyNow, onAddToCart }) {
   const [qty, setQty] = useState(1);
 
   return (
-    <section className="shop" id="product" data-field="gold" aria-labelledby="shop-title">
+    <section className="shop" id="product" style={{ "--tint": p.tint }} aria-labelledby="shop-title">
       <figure className="shop-plate">
-        <img key={p.photos[active]} src={p.photos[active]} srcSet={srcSet(p.photos[active])} sizes="(max-width: 860px) 92vw, 48vw" alt={`${p.name}, picture ${active + 1} of ${p.photos.length}`} width="1100" height="1100" loading="lazy" decoding="async" />
+        <img key={p.photos[active]} className={active === 0 ? "pack" : undefined} src={p.photos[active]} srcSet={srcSet(p.photos[active])} sizes="(max-width: 860px) 92vw, 48vw" alt={`${p.name}, picture ${active + 1} of ${p.photos.length}`} width="1100" height="1100" loading="lazy" decoding="async" />
       </figure>
 
       <div className="shop-info">
@@ -31,6 +31,9 @@ export default function Product({ product: p, onBuyNow, onAddToCart }) {
           <p className="shop-small">{p.set ? "In the set" : "Contains"}: {p.contains}</p>
           <p className="shop-small">Net quantity {p.size}. Made in India. For external use only; do a patch test first.</p>
 
+        </div>
+
+        <div className="shop-buy">
           <div className="shop-price">
             <span className="price-now">{rupees(p.price * 100)}</span>
             {p.mrp && <span className="price-was">M.R.P. <s>{rupees(p.mrp * 100)}</s></span>}
@@ -44,8 +47,8 @@ export default function Product({ product: p, onBuyNow, onAddToCart }) {
         </div>
 
         <div className="shop-cells">
-          <button type="button" className="cell cell-ink" onClick={() => onBuyNow(p.id, qty)}>Buy now, {rupees(Math.round(p.price * 100) * qty)}</button>
-          <button type="button" className="cell cell-tone" onClick={() => onAddToCart(p.id, qty)}>Add to bag</button>
+          <button type="button" className="btn btn-ink" onClick={() => onBuyNow(p.id, qty)}>Buy now, {rupees(Math.round(p.price * 100) * qty)}</button>
+          <button type="button" className="btn btn-line" onClick={() => onAddToCart(p.id, qty)}>Add to bag</button>
         </div>
       </div>
     </section>

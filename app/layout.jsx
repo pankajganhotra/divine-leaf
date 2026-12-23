@@ -15,6 +15,14 @@ const generalSans = localFont({
   ],
 });
 
+const erode = localFont({
+  variable: "--erode",
+  src: [
+    { path: "./fonts/erode-400.woff2", weight: "400" },
+    { path: "./fonts/erode-500.woff2", weight: "500" },
+  ],
+});
+
 export const metadata = {
   metadataBase: new URL(SITE),
   title:
@@ -68,7 +76,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#08231a",
+  themeColor: "#113b2c",
   width: "device-width",
   initialScale: 1,
 };
@@ -142,7 +150,7 @@ function jsonLd() {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={generalSans.variable} suppressHydrationWarning>
+    <html lang="en" className={`${generalSans.variable} ${erode.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preload" as="image" href="/media/botanicals-poster.webp" fetchPriority="high" />
         <link

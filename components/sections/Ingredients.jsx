@@ -9,9 +9,9 @@ export default function Ingredients() {
   const cur = items[active];
 
   return (
-    <section className="plants" id="ingredients" data-field="leaf" aria-labelledby="ingredients-title">
+    <section className="plants" id="ingredients" aria-labelledby="ingredients-title">
       <div className="plants-list">
-        <h2 id="ingredients-title" className="h2">Seven plants in the henna. Nothing else.</h2>
+        <h2 id="ingredients-title" className="h2">Seven plants in the henna, nothing else</h2>
         <ul>
           {items.map((it, i) => (
             <li key={it.n}>

@@ -2,21 +2,19 @@ import { CONTENT } from "@/lib/product";
 
 export default function Faq() {
   return (
-    <section className="faq" id="questions" data-field="gold" aria-labelledby="faq-title">
-      <div className="faq-head f-gold">
-        <h2 id="faq-title" className="display-2">Questions</h2>
+    <section className="faq" id="questions" aria-labelledby="faq-title">
+      <h2 id="faq-title" className="h2">Questions about the henna</h2>
+      <div>
+        {CONTENT.faq.map((item, i) => (
+          <details key={item.q} open={i === 0}>
+            <summary>{item.q}</summary>
+            <p>
+              {item.a}
+              {i === CONTENT.faq.length - 1 && <> <a href="/refund.html">Read the refund policy</a>.</>}
+            </p>
+          </details>
+        ))}
       </div>
-      {CONTENT.faq.map((item, i) => (
-        <div key={item.q} className={`faq-band ${i % 2 ? "f-bone2" : "f-bone"}`} data-field={i % 2 ? "bone2" : "bone"}>
-          <h3 className="faq-q">{item.q}</h3>
-          <p className="faq-a">
-            {item.a}
-            {i === CONTENT.faq.length - 1 && (
-              <> <a href="/refund.html">Read the refund policy</a>.</>
-            )}
-          </p>
-        </div>
-      ))}
     </section>
   );
 }

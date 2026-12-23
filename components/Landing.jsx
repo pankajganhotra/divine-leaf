@@ -8,36 +8,13 @@ import Difference from "@/components/sections/Difference";
 import Range from "@/components/sections/Range";
 import Product from "@/components/sections/Product";
 import Ritual from "@/components/sections/Ritual";
-import Benefits from "@/components/sections/Benefits";
+import Facts from "@/components/sections/Facts";
 import Ingredients from "@/components/sections/Ingredients";
 import Faq from "@/components/sections/Faq";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
 import { HENNA, productById } from "@/lib/catalogue";
 import { MAX_QTY, quote } from "@/lib/pricing";
-
-/* Staggered entrance for the parts of each section. Content is visible without JS
-   and under reduced motion: the hidden start state only exists inside
-   `html.js` + prefers-reduced-motion: no-preference (see styles.css). */
-function useReveal() {
-  useEffect(() => {
-    document.documentElement.classList.add("js");
-    const els = document.querySelectorAll("[data-reveal]");
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0, rootMargin: "0px 0px 12% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-}
 
 export default function Landing({ canPayOnline }) {
   const [cart, setCart] = useState([]);
@@ -63,8 +40,6 @@ export default function Landing({ canPayOnline }) {
   }, []);
   const [cartOpen, setCartOpen] = useState(false);
   const [rzOpen, setRzOpen] = useState(false);
-
-  useReveal();
 
   const totalCartQty = cart.reduce((s, i) => s + i.qty, 0);
 
@@ -93,12 +68,12 @@ export default function Landing({ canPayOnline }) {
       <Header totalCartQty={totalCartQty} onOpenCart={() => setCartOpen(true)} />
 
       <main id="main">
-        <Hero onBuy={() => buyNow(HENNA.id, 1)} />
-        <Difference />
+        <Hero />
+        <Facts />
         <Range onSelect={select} onAdd={addToCart} />
         <Product key={selected} product={productById(selected)} onBuyNow={buyNow} onAddToCart={addToCart} />
+        <Difference />
         <Ritual />
-        <Benefits />
         <Ingredients />
         <Faq />
         <Contact />

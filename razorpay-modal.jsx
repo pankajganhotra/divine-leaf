@@ -24,7 +24,7 @@ window.RazorpayModal = function RazorpayModal({ totals, rzKey, onClose, onSucces
   // Without a real Razorpay key no payment can be taken, so the order goes to the shop on WhatsApp instead.
   const canPay = Boolean(rzKey && !rzKey.includes('YourKey'));
   const waLink = 'https://wa.me/919643155992?text=' + encodeURIComponent(
-    `Hello Divine Leaf, I would like to order ${Math.round(totals.subtotal / PRODUCT.price)} x ${PRODUCT.name}. Total: ₹${totals.total.toFixed(0)}\n` +
+    `Hello Divine Leaf, I would like to order ${totals.qty} x ${PRODUCT.name}. Total: ₹${totals.total.toFixed(0)}\n` +
     `Name: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\n` +
     `Address: ${form.address}, ${form.city} - ${form.pincode}`);
 

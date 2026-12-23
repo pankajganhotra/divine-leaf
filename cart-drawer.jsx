@@ -59,7 +59,7 @@ window.CartDrawer = function CartDrawer({ open, cart, price, onClose, onUpdateQt
                 : <>Add <span>₹{(SHIPPING_THRESHOLD-subtotal).toFixed(0)}</span> more for free shipping</>
               }
             </div>
-            <button className="btn-razorpay" onClick={()=>onCheckout({subtotal,shipping,total})}>
+            <button className="btn-razorpay" onClick={()=>onCheckout({subtotal,shipping,total,qty:cart.reduce((s,i)=>s+i.qty,0)})}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
               Proceed to Pay — ₹{total.toFixed(0)}
               <span className="razorpay-logo">via Razorpay</span>

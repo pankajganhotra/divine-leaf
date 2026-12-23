@@ -1,97 +1,80 @@
-import { Fragment } from "react";
-import { Icon } from "@/components/Icon";
-import { SOCIALS, CONTACT, CONTENT } from "@/lib/product";
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { CONTENT } from "@/lib/product";
 
-const BrandMark = () => (
-  <a className="brand" href="#main" aria-label="Divine Leaf home">
-    <div className="brand-emblem" aria-hidden="true">
-      <svg viewBox="0 0 32 32" fill="none">
-        <path d="M16 4c6 0 10 4 10 10s-4 14-10 14S6 22 6 14 10 4 16 4Z" stroke="currentColor" strokeWidth="1.2" />
-        <path d="M16 6v22M16 12c-2 1-4 3-5 5M16 12c2 1 4 3 5 5M16 18c-2 1-3 2-4 4M16 18c2 1 3 2 4 4" stroke="currentColor" strokeWidth="1" opacity="0.7" />
-      </svg>
-    </div>
-    <div className="brand-text">
-      <div className="brand-name">Divine Leaf</div>
-      <div className="brand-tag">Pure Gold &amp; Organic Henna</div>
-    </div>
-  </a>
-);
+/* The bar takes the colour of the chapter under it. Each <section data-field="…">
+   names its field; we watch which one crosses the bar's line. */
+function useChapterField(barRef) {
+  const [field, setField] = useState("emerald");
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll("[data-field]"));
+    if (!sections.length) return;
+    const h = barRef.current ? barRef.current.offsetHeight : 64;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setField(e.target.getAttribute("data-field"));
+        });
+      },
+      { rootMargin: `-${Math.round(h / 2)}px 0px -${Math.round(window.innerHeight - h / 2 - 1)}px 0px` }
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, [barRef]);
+  return field;
+}
 
-export default function Header({ totalCartQty, mobileMenuOpen, setMobileMenuOpen, onOpenCart }) {
+export default function Header({ totalCartQty, onOpenCart }) {
+  const barRef = useRef(null);
+  const field = useChapterField(barRef);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    const onKey = (e) => { if (e.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
   return (
-    <header role="banner">
-      <div className="announce" role="region" aria-label="Site announcements">
-        <div className="announce-track" aria-hidden="false">
-          {[...CONTENT.announce, ...CONTENT.announce].map((line, i) => (
-            <Fragment key={i}>
-              <span>{line}</span>
-              <span className="dot">✦</span>
-            </Fragment>
-          ))}
-        </div>
-      </div>
+    <header className="bar" data-on={field} ref={barRef}>
+      <a className="bar-mark" href="#main" aria-label="Divine Leaf, back to top">divine leaf</a>
 
-      <nav aria-label="Primary navigation">
-        <BrandMark />
-
-        <ul className="nav-links" role="menubar">
-          {CONTENT.nav.map((l) => (
-            <li key={l.href} role="none">
-              <a role="menuitem" href={l.href}>{l.label}</a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="nav-right">
-          <a className="nav-phone" href={CONTACT.phone.href} aria-label="Call Divine Leaf">
-            <Icon.Phone width="13" height="13" /> {CONTACT.phone.label}
-          </a>
-          <button className="btn-cart-nav" onClick={onOpenCart} aria-label={`Open cart, ${totalCartQty} items`}>
-            <Icon.Cart width="14" height="14" /> Cart
-            {totalCartQty > 0 && <span className="cart-badge">{totalCartQty}</span>}
-          </button>
-          <button
-            className={`nav-burger ${mobileMenuOpen ? "open" : ""}`}
-            aria-label="Toggle menu"
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((o) => !o)}
-          >
-            <span></span><span></span><span></span>
-          </button>
-        </div>
+      <nav className="bar-links" aria-label="Sections">
+        {CONTENT.nav.map((l) => (
+          <a key={l.href} href={l.href}>{l.label}</a>
+        ))}
       </nav>
 
-      <div className={`mobile-menu-backdrop ${mobileMenuOpen ? "open" : ""}`} onClick={() => setMobileMenuOpen(false)} aria-hidden="true"></div>
-      <aside
-        className={`mobile-menu ${mobileMenuOpen ? "open" : ""}`}
-        aria-label="Mobile navigation"
-        {...(!mobileMenuOpen ? { inert: "" } : {})}
-      >
-        <div className="mobile-menu-head">
-          <div>
-            <div className="brand-name">Divine Leaf</div>
-            <div className="brand-tag">Pure Gold &amp; Organic</div>
-          </div>
-          <button className="mobile-menu-close" aria-label="Close menu" onClick={() => setMobileMenuOpen(false)}>×</button>
-        </div>
-        <ul className="mobile-menu-links">
-          {CONTENT.mobileNav.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} onClick={() => setMobileMenuOpen(false)}>{l.label}</a>
-            </li>
+      <div className="bar-actions">
+        <button
+          type="button"
+          className="bar-bag"
+          onClick={onOpenCart}
+          aria-label={`Open bag, ${totalCartQty} ${totalCartQty === 1 ? "pack" : "packs"}`}
+        >
+          Bag <span className="bar-bag-n">{totalCartQty}</span>
+        </button>
+        <button
+          type="button"
+          className="bar-menu"
+          aria-expanded={menuOpen}
+          aria-controls="menu-sheet"
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          {menuOpen ? "Close" : "Menu"}
+        </button>
+      </div>
+
+      <div id="menu-sheet" className={`menu-sheet ${menuOpen ? "open" : ""}`} {...(!menuOpen ? { inert: "" } : {})}>
+        <nav aria-label="Menu">
+          {CONTENT.nav.map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</a>
           ))}
-        </ul>
-        <div className="mobile-menu-foot">
-          <a className="nav-phone" href={CONTACT.phone.href}>
-            <Icon.Phone width="13" height="13" /> {CONTACT.phone.label}
-          </a>
-          <div className="mobile-socials">
-            <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Icon.Instagram /></a>
-            <a href={SOCIALS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Icon.Facebook /></a>
-            <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Icon.YouTube /></a>
-          </div>
-        </div>
-      </aside>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+        </nav>
+      </div>
     </header>
   );
 }

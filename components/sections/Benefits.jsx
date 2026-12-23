@@ -1,24 +1,26 @@
-import { renderIcon } from "@/components/Icon";
 import { PRODUCT } from "@/lib/product";
+
+const CARD_FIELDS = ["bone", "gold", "leaf", "brown"];
 
 export default function Benefits() {
   return (
-    <section className="section-dark" aria-labelledby="benefits-title">
-      <div className="section-head reveal">
-        <div className="eyebrow">— Why Golden Henna</div>
-        <h2 id="benefits-title">What Divine Leaf <em>does for you</em></h2>
-        <p>From the very first wash, your hair tells the story.</p>
+    <section className="fan" data-field="emerald" aria-labelledby="benefits-title">
+      <div className="fan-head" data-reveal>
+        <h2 id="benefits-title" className="h2">What it does for hair</h2>
+        <p className="fan-sub">Henna colours. The six herbs in the blend each look after something else.</p>
       </div>
-      <div className="benefits-grid reveal-stagger">
-        {PRODUCT.benefits.map((b) => (
-          <div key={b.title} className="benefit">
-            <span className="benefit-num">{b.num}</span>
-            <div className="benefit-icon">{renderIcon(b.icon)}</div>
-            <h3>{b.title}</h3>
-            <p>{b.desc}</p>
-          </div>
+      <ul className="fan-cards">
+        {PRODUCT.benefits.map((b, i) => (
+          <li key={b.title} className={`card f-${CARD_FIELDS[i]} card-${i + 1}`} data-reveal>
+            <h3 className="card-name">{b.title}</h3>
+            <figure className="card-pic">
+              <img src={b.img} alt={b.plant} width="600" height="600" loading="lazy" decoding="async" />
+              <figcaption>{b.plant}</figcaption>
+            </figure>
+            <p className="card-text">{b.desc}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

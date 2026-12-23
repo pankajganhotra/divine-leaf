@@ -18,10 +18,7 @@ ${PRODUCTS.map((p) => `- [${p.name}, ${p.size}](${SITE}/products/${p.id}): ${rup
 - ${DELIVERY_OFFER}${SHIPPING.freeFrom === null ? "" : `; below that it costs ₹${SHIPPING.cost}`}.
 - WhatsApp and phone: ${CONTACT.phone.label}, ${CONTACT.hours}. Email: ${CONTACT.email.label}.
 
-## Questions about the henna
-${CONTENT.faq.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
-
-## Policies
+${CONTENT.faq.length ? `## Questions about the henna\n${CONTENT.faq.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}\n\n` : ""}## Policies
 - [Shipping](${SITE}/shipping.html)
 - [Refunds](${SITE}/refund.html)
 `;

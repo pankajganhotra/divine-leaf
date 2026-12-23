@@ -140,11 +140,11 @@ function jsonLd() {
           text: s.desc,
         })),
       },
-      {
+      ...(CONTENT.faq.length ? [{
         "@type": "FAQPage",
         "@id": `${SITE}/#faq`,
         mainEntity: CONTENT.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-      },
+      }] : []),
     ],
   };
 }

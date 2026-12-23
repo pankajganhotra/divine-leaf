@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/sections/Footer";
 import { PRODUCTS, productById, srcSet } from "@/lib/catalogue";
-import { SHIPPING, rupees } from "@/lib/pricing";
+import { DELIVERY_OFFER, SHIPPING, rupees } from "@/lib/pricing";
 import { productLd } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -44,10 +44,10 @@ export default function ProductPage({ params }) {
               <span className="price-now">{rupees(Math.round(p.price * 100))}</span>
               {p.mrp && <span className="price-was">M.R.P. <s>{rupees(p.mrp * 100)}</s></span>}
             </div>
-            <p className="shop-small">Delivery is free from ₹{SHIPPING.freeFrom}, and ₹{SHIPPING.cost} below that.</p>
+            <p className="shop-small">{DELIVERY_OFFER}{SHIPPING.freeFrom !== null && `, and ₹${SHIPPING.cost} below that`}.</p>
           </div>
           <div className="shop-cells">
-            <a className="btn btn-ink" href={`/?p=${p.id}#product`}>Buy, {rupees(Math.round(p.price * 100))}</a>
+            {p.inStock ? <a className="btn btn-ink" href={`/?p=${p.id}#product`}>Buy, {rupees(Math.round(p.price * 100))}</a> : <p className="shop-small">Sold out for now.</p>}
             <Link className="btn btn-line" href="/#shop">See all products</Link>
           </div>
         </div>

@@ -47,8 +47,8 @@ export default function Product({ product: p, onBuyNow, onAddToCart }) {
         </div>
 
         <div className="shop-cells">
-          <button type="button" className="btn btn-ink" onClick={() => onBuyNow(p.id, qty)}>Buy now, {rupees(Math.round(p.price * 100) * qty)}</button>
-          <button type="button" className="btn btn-line" onClick={() => onAddToCart(p.id, qty)}>Add to bag</button>
+          <button type="button" className="btn btn-ink" disabled={!p.inStock} onClick={() => onBuyNow(p.id, qty)}>{p.inStock ? `Buy now, ${rupees(Math.round(p.price * 100) * qty)}` : "Sold out"}</button>
+          <button type="button" className="btn btn-line" disabled={!p.inStock} onClick={() => onAddToCart(p.id, qty)}>Add to bag</button>
         </div>
       </div>
     </section>

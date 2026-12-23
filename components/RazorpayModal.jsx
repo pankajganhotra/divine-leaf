@@ -42,6 +42,7 @@ export default function RazorpayModal({ order, canPayOnline, onClose, onSuccess 
   const [fieldErrs, setFieldErrs] = useState({});
   const [done, setDone] = useState(null);
   const [form, setForm] = useState({ name: "", email: "", phone: "", address: "", city: "", pincode: "" });
+  const [orderNo, setOrderNo] = useState("");
   const pending = useRef(null); // { key, data } — reuse the server order when the visitor retries
   const firstInput = useRef(null);
 
@@ -58,7 +59,7 @@ export default function RazorpayModal({ order, canPayOnline, onClose, onSuccess 
   };
 
   const waText = encodeURIComponent(
-    "Hi Divine Leaf, I'd like to order:\n" +
+    `Hi Divine Leaf, I'd like to order${orderNo && ` (order ${orderNo})`}:\n` +
       order.items.map((i) => `${i.qty} × ${i.name}, ${i.size}: ${rupees(i.unit * i.qty)}`).join("\n") +
       `\nDelivery: ${order.shipping ? rupees(order.shipping) : "free"}\nTotal: ${rupees(order.total)}` +
       (form.name ? `\nName: ${form.name}` : "") + (form.phone ? `\nPhone: ${form.phone}` : "") +
@@ -94,6 +95,7 @@ export default function RazorpayModal({ order, canPayOnline, onClose, onSuccess 
     let placed;
     try {
       placed = await createServerOrder();
+      if (!placed.rzOrderId) { setOrderNo(placed.id); setStep("whatsapp"); setBusy(false); return; }
       await loadRazorpay();
     } catch (err) {
       setBusy(false);
@@ -119,12 +121,12 @@ export default function RazorpayModal({ order, canPayOnline, onClose, onSuccess 
           const r = await fetch("/api/checkout/verify", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(resp),
+            body: JSON.stringify({ ...resp, id: placed.id }),
           });
           const d = await r.json().catch(() => ({}));
           if (!r.ok) throw new Error(d.error || "verify failed");
           pending.current = null;
-          setDone({ id: d.id, city: d.city, name: d.name, total: d.total });
+          setDone({ id: d.id, city: form.city, name: form.name, total: placed.amount });
           setStep("done");
         } catch {
           // Payment went through at Razorpay; the webhook will still mark the order paid.
@@ -233,7 +235,7 @@ export default function RazorpayModal({ order, canPayOnline, onClose, onSuccess 
           {step === "whatsapp" && (
             <div className="success-screen">
               <div className="success-title">Send your order on WhatsApp.</div>
-              <p className="success-sub">Your details are already filled in. Nothing is ordered until you send the message and Divine Leaf replies.</p>
+              <p className="success-sub">Your details are already filled in. Nothing is ordered until you send the message and Divine Leaf replies. We keep these details to match your message.</p>
               <a className="btn-primary" href={waHref} target="_blank" rel="noreferrer">Open WhatsApp</a>
             </div>
           )}

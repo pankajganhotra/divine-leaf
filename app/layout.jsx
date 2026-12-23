@@ -1,9 +1,10 @@
 import "../styles.css";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import Visit from "@/components/Visit";
 import { CONTENT, PRODUCT, SOCIALS, CONTACT, SITE } from "@/lib/product";
 import { HENNA, PRODUCTS } from "@/lib/catalogue";
-import { SHIPPING } from "@/lib/pricing";
+import { DELIVERY_OFFER } from "@/lib/pricing";
 
 const generalSans = localFont({
   variable: "--general-sans",
@@ -28,7 +29,7 @@ export const metadata = {
   title:
     "Divine Leaf: Natural Henna, Hair Oil, Ubtan and Face Packs",
   description:
-    `Herbal hair and skin care made in India: natural golden henna from ₹${HENNA.price}, black mehendi, herbal hair oil, bridal ubtan and face packs. Free delivery from ₹${SHIPPING.freeFrom}.`,
+    `Herbal hair and skin care made in India: natural golden henna from ₹${HENNA.price}, black mehendi, herbal hair oil, bridal ubtan and face packs. ${DELIVERY_OFFER}.`,
   authors: [{ name: "Divine Leaf" }],
   robots: {
     index: true,
@@ -166,7 +167,7 @@ export default function RootLayout({ children }) {
       <body>
         <a href="#main" className="skip-link">Skip to main content</a>
         {children}
-        {process.env.VERCEL_ENV === "production" && <Analytics />}
+        {process.env.VERCEL_ENV === "production" && <><Analytics /><Visit /></>}
         {process.env.VERCEL_ENV === "production" && <script defer src="/_vercel/speed-insights/script.js" />}
       </body>
     </html>

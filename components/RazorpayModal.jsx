@@ -33,10 +33,10 @@ const FIELDS = [
   { k: "pincode", label: "PIN code", ac: "postal-code", ph: "6 digits", inputMode: "numeric", maxLength: 6 },
 ];
 
-export default function RazorpayModal({ totals, qty = 1, onClose, onSuccess }) {
-  useEffect(() => { loadRazorpay().catch(() => {}); }, []);
+export default function RazorpayModal({ totals, qty = 1, canPayOnline, onClose, onSuccess }) {
+  useEffect(() => { if (canPayOnline) loadRazorpay().catch(() => {}); }, [canPayOnline]);
 
-  const [step, setStep] = useState("details"); // details | done
+  const [step, setStep] = useState("details"); // details | whatsapp | done
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null); // { msg, whatsapp? }
   const [fieldErrs, setFieldErrs] = useState({});
@@ -59,7 +59,8 @@ export default function RazorpayModal({ totals, qty = 1, onClose, onSuccess }) {
 
   const waText = encodeURIComponent(
     `Hi Divine Leaf, I'd like to order ${qty} × ${PRODUCT.name} (${rs(totals.total)}).` +
-      (form.name ? ` Name: ${form.name}.` : "") + (form.city ? ` City: ${form.city} ${form.pincode}.` : "")
+      (form.name ? `\nName: ${form.name}` : "") + (form.phone ? `\nPhone: ${form.phone}` : "") +
+      (form.address ? `\nAddress: ${form.address}, ${form.city} ${form.pincode}` : "")
   );
   const waHref = `${CONTACT.whatsapp.href}?text=${waText}`;
 
@@ -93,6 +94,7 @@ export default function RazorpayModal({ totals, qty = 1, onClose, onSuccess }) {
       await loadRazorpay();
     } catch (err) {
       setBusy(false);
+      if (!canPayOnline && err.whatsapp) { setStep("whatsapp"); return; }
       if (err.fields) setFieldErrs(err.fields);
       setError({ msg: err.message === "Razorpay failed to load" ? "The payment window couldn't load. Check your connection and try again." : err.message, whatsapp: err.whatsapp });
       return;
@@ -151,7 +153,7 @@ export default function RazorpayModal({ totals, qty = 1, onClose, onSuccess }) {
       <div className="rz-modal" role="dialog" aria-modal="true" aria-labelledby="co-title">
         <div className="rz-modal-header">
           <h2 className="rz-modal-title" id="co-title">
-            {step === "done" ? "Order confirmed" : "Checkout"}
+            {step === "done" ? "Order confirmed" : step === "whatsapp" ? "One step left" : "Checkout"}
           </h2>
           {step !== "done" && (
             <button type="button" className="rz-modal-close" onClick={onClose} aria-label="Close checkout" disabled={busy}>
@@ -217,10 +219,18 @@ export default function RazorpayModal({ totals, qty = 1, onClose, onSuccess }) {
               )}
 
               <button type="submit" className="btn-rz-pay" disabled={busy}>
-                {busy ? "Opening secure payment…" : `Pay ${rs(totals.total)}`}
+                {!canPayOnline ? "Order on WhatsApp" : busy ? "Opening secure payment…" : `Pay ${rs(totals.total)}`}
               </button>
-              <p className="rz-powered">UPI, cards, net banking and wallets through Razorpay. Your card details never reach our server.</p>
+              <p className="rz-powered">{canPayOnline ? "UPI, cards, net banking and wallets through Razorpay. Your card details never reach our server." : "You pay only after Divine Leaf confirms your order."}</p>
             </form>
+          )}
+
+          {step === "whatsapp" && (
+            <div className="success-screen">
+              <div className="success-title">Send your order on WhatsApp.</div>
+              <p className="success-sub">Your details are already filled in. Nothing is ordered until you send the message and Divine Leaf replies.</p>
+              <a className="btn-primary" href={waHref} target="_blank" rel="noreferrer">Open WhatsApp</a>
+            </div>
           )}
 
           {step === "done" && done && (

@@ -46,7 +46,7 @@ function useReveal() {
   }, []);
 }
 
-export default function Landing() {
+export default function Landing({ canPayOnline }) {
   const [cart, setCart] = useState([]);
   useEffect(() => {
     try { setCart(JSON.parse(localStorage.getItem("dl_cart") || "[]")); } catch {}
@@ -137,6 +137,7 @@ export default function Landing() {
 
       {rzOpen && rzTotals && (
         <RazorpayModal
+          canPayOnline={canPayOnline}
           totals={rzTotals}
           qty={checkoutQty}
           onClose={() => setRzOpen(false)}

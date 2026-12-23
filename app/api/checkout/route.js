@@ -32,13 +32,6 @@ function validate(body) {
 }
 
 export async function POST(req) {
-  if (!razorpayConfigured() || !hasDatabase()) {
-    return NextResponse.json(
-      { error: "Online payment is not available right now. Please order on WhatsApp and we'll confirm by phone.", code: "UNAVAILABLE" },
-      { status: 503 }
-    );
-  }
-
   let body;
   try { body = await req.json(); } catch { return NextResponse.json({ error: "Bad request." }, { status: 400 }); }
 
@@ -49,6 +42,14 @@ export async function POST(req) {
   if (Object.keys(fields).length) {
     return NextResponse.json({ error: "Please check the highlighted fields.", fields }, { status: 422 });
   }
+
+  if (!razorpayConfigured() || !hasDatabase()) {
+    return NextResponse.json(
+      { error: "Online payment is not available right now. Please order on WhatsApp and we'll confirm by phone.", code: "UNAVAILABLE" },
+      { status: 503 }
+    );
+  }
+
 
   const fail = (status, error, code) => NextResponse.json({ error, code }, { status });
 

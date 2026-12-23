@@ -111,7 +111,7 @@ export default async function Queue({ searchParams }) {
                 <th scope="col">Placed</th>
                 <th scope="col">Customer</th>
                 <th scope="col">Ship to</th>
-                <th scope="col" className="r">Packs</th>
+                <th scope="col" className="r">Items</th>
                 <th scope="col" className="r">Total</th>
                 <th scope="col">Payment</th>
                 <th scope="col">Status</th>
@@ -124,7 +124,7 @@ export default async function Queue({ searchParams }) {
                   <td data-l="Placed"><span title={istDate(o.created_at)}>{ago(o.created_at)}</span></td>
                   <td data-l="Customer">{o.name}<span className="adm-dim">{o.phone}</span></td>
                   <td data-l="Ship to">{o.city}<span className="adm-dim num">{o.pincode}</span></td>
-                  <td data-l="Packs" className="r num">{o.qty}</td>
+                  <td data-l="Items" className="r num">{o.qty}</td>
                   <td data-l="Total" className="r num">{inr(o.total)}</td>
                   <td data-l="Payment"><PayBadge s={o.payment_status} /></td>
                   <td data-l="Status"><FulBadge s={o.fulfilment_status} />{o.tracking_no && <span className="adm-dim">{o.tracking_no}</span>}</td>

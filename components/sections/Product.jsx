@@ -1,79 +1,54 @@
 "use client";
 import { useState } from "react";
-import { PRODUCT } from "@/lib/product";
+import { small, srcSet } from "@/lib/catalogue";
+import { MAX_QTY, rupees } from "@/lib/pricing";
 
-export default function Product({ qty, setQty, price, oldPrice, onBuyNow, onAddToCart }) {
+/* One product up close. Landing gives it a new key when the product changes, so picture and quantity reset. */
+export default function Product({ product: p, onBuyNow, onAddToCart }) {
   const [active, setActive] = useState(0);
-  const shot = PRODUCT.gallery[active];
+  const [qty, setQty] = useState(1);
 
   return (
-    <section
-      className="shop"
-      id="shop"
-      data-field="gold"
-      aria-labelledby="shop-title"
-      itemScope
-      itemType="https://schema.org/Product"
-    >
-      <meta itemProp="sku" content="DL-HENNA-100G" />
-      <meta itemProp="brand" content="Divine Leaf" />
-
-      <figure className="shop-plate" data-reveal>
-        <img
-          key={shot.src}
-          src={shot.src}
-          alt={shot.alt}
-          width={shot.w}
-          height={shot.h}
-          itemProp="image"
-          loading="lazy"
-          decoding="async"
-        />
+    <section className="shop" id="product" style={{ "--tint": p.tint }} aria-labelledby="shop-title">
+      <figure className="shop-plate">
+        <img key={p.photos[active]} className={active === 0 ? "pack" : undefined} src={p.photos[active]} srcSet={srcSet(p.photos[active])} sizes="(max-width: 860px) 92vw, 48vw" alt={`${p.name}, picture ${active + 1} of ${p.photos.length}`} width="1100" height="1100" loading="lazy" decoding="async" />
       </figure>
 
       <div className="shop-info">
-        <div className="shop-tabs" role="tablist" aria-label="Product pictures" data-reveal>
-          {PRODUCT.gallery.map((g, i) => (
-            <button
-              key={g.label}
-              type="button"
-              role="tab"
-              aria-selected={active === i}
-              className={active === i ? "on" : ""}
-              onClick={() => setActive(i)}
-            >
-              {g.label}
-            </button>
-          ))}
+        {p.photos.length > 1 && (
+          <div className="shop-thumbs" role="group" aria-label="Product pictures">
+            {p.photos.map((src, i) => (
+              <button key={src} type="button" aria-pressed={active === i} aria-label={`Picture ${i + 1}`} onClick={() => setActive(i)}>
+                <img src={small(src)} alt="" width="72" height="72" loading="lazy" decoding="async" />
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="shop-body">
+          <h2 id="shop-title" className="h2">{p.name}</h2>
+          <p className="shop-desc">{p.desc}</p>
+          <p className="shop-small">{p.set ? "In the set" : "Contains"}: {p.contains}</p>
+          <p className="shop-small">Net quantity {p.size}. Made in India. For external use only; do a patch test first.</p>
+
         </div>
 
-        <div className="shop-body" data-reveal>
-          <h2 id="shop-title" className="h2" itemProp="name">Organic golden henna, 100g</h2>
-          <p className="shop-desc" itemProp="description">{PRODUCT.description}</p>
-          <p className="shop-small">{PRODUCT.ingredientsLine}</p>
-
-          <div className="shop-price" itemProp="offers" itemScope itemType="https://schema.org/Offer">
-            <meta itemProp="priceCurrency" content="INR" />
-            <meta itemProp="price" content={String(price)} />
-            <meta itemProp="availability" content="https://schema.org/InStock" />
-            <span className="price-now">₹{price}</span>
-            <s className="price-was" aria-label={`was ₹${oldPrice}`}>₹{oldPrice}</s>
+        <div className="shop-buy">
+          <div className="shop-price">
+            <span className="price-now">{rupees(p.price * 100)}</span>
+            {p.mrp && <span className="price-was">M.R.P. <s>{rupees(p.mrp * 100)}</s></span>}
           </div>
 
           <div className="qty" role="group" aria-label="Quantity">
-            <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="One pack fewer" disabled={qty <= 1}>−</button>
-            <output aria-live="polite" aria-label={`${qty} ${qty === 1 ? "pack" : "packs"}`}>{qty}</output>
-            <button type="button" onClick={() => setQty((q) => Math.min(20, q + 1))} aria-label="One pack more" disabled={qty >= 20}>+</button>
+            <button type="button" onClick={() => setQty((q) => q - 1)} aria-label="One fewer" disabled={qty <= 1}>−</button>
+            <output aria-live="polite">{qty}</output>
+            <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="One more" disabled={qty >= MAX_QTY}>+</button>
           </div>
         </div>
 
-        <div className="shop-cells" data-reveal>
-          <button type="button" className="cell cell-ink" onClick={onBuyNow}>
-            Buy now, ₹{price * qty}
-          </button>
-          <button type="button" className="cell cell-tone" onClick={onAddToCart}>
-            Add to bag
-          </button>
+        <div className="shop-cells">
+          <button type="button" className="btn btn-ink" onClick={() => onBuyNow(p.id, qty)}>Buy now, {rupees(Math.round(p.price * 100) * qty)}</button>
+          <button type="button" className="btn btn-line" onClick={() => onAddToCart(p.id, qty)}>Add to bag</button>
         </div>
       </div>
     </section>

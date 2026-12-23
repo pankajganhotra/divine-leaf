@@ -1,15 +1,34 @@
 import "../styles.css";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
-import { PRODUCT, PRICING, SOCIALS, CONTACT, SITE } from "@/lib/product";
+import { CONTENT, PRODUCT, SOCIALS, CONTACT, SITE } from "@/lib/product";
+import { HENNA, PRODUCTS } from "@/lib/catalogue";
+import { SHIPPING } from "@/lib/pricing";
+
+const generalSans = localFont({
+  variable: "--general-sans",
+  src: [
+    { path: "./fonts/general-sans-400.woff2", weight: "400" },
+    { path: "./fonts/general-sans-500.woff2", weight: "500" },
+    { path: "./fonts/general-sans-600.woff2", weight: "600" },
+    { path: "./fonts/general-sans-700.woff2", weight: "700" },
+  ],
+});
+
+const erode = localFont({
+  variable: "--erode",
+  src: [
+    { path: "./fonts/erode-400.woff2", weight: "400" },
+    { path: "./fonts/erode-500.woff2", weight: "500" },
+  ],
+});
 
 export const metadata = {
   metadataBase: new URL(SITE),
   title:
-    "Divine Leaf — Luxury Herbal Hair Colour, Redefined · Organic Golden Henna",
+    "Divine Leaf: Natural Henna, Hair Oil, Ubtan and Face Packs",
   description:
-    "Divine Leaf Organic Golden Henna — India's premium organic golden brown henna. Beyond mehendi. Beyond chemicals. A soft golden herbal glow, deep conditioning, clean beauty. 100g pack ₹349. Free delivery above ₹499.",
-  keywords:
-    "luxury herbal hair colour, organic golden henna, premium henna India, divine leaf, golden brown henna, clean beauty hair colour, herbal luxury, chemical free hair colour, beyond mehendi, ammonia free, natural hair transformation",
+    `Herbal hair and skin care made in India: natural golden henna from ₹${HENNA.price}, black mehendi, herbal hair oil, bridal ubtan and face packs. Free delivery from ₹${SHIPPING.freeFrom}.`,
   authors: [{ name: "Divine Leaf" }],
   robots: {
     index: true,
@@ -25,39 +44,39 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Divine Leaf",
-    title: "Divine Leaf — Luxury Herbal Hair Colour, Redefined",
+    title: "Divine Leaf: herbal hair and skin care",
     description:
-      "Beyond Mehendi. Beyond Chemicals. India's premium organic golden brown henna for the modern clean beauty consumer. 100g ₹349 · First time in India.",
+      "Natural henna, black mehendi, herbal hair oil, bridal ubtan and face packs, made in India.",
     url: "/",
     locale: "en_IN",
     images: [
       {
-        url: "/uploads/divine-leaf-golden-poster.webp",
-        width: 1200,
-        height: 630,
-        alt: "Divine Leaf Organic Golden Henna — Pure Gold & Organic Henna pack",
+        url: HENNA.photos[0],
+        width: 1100,
+        height: 1100,
+        alt: "Divine Leaf natural golden henna pack",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Divine Leaf — Luxury Herbal Hair Colour, Redefined",
+    title: "Divine Leaf: herbal hair and skin care",
     description:
-      "Beyond Mehendi. Beyond Chemicals. India's premium organic golden brown henna. 100g ₹349 · First time in India.",
-    images: ["/uploads/divine-leaf-golden-poster.webp"],
+      "Natural henna, black mehendi, herbal hair oil, bridal ubtan and face packs, made in India.",
+    images: [HENNA.photos[0]],
   },
   other: {
     "geo.region": "IN",
     "geo.placename": "India",
     rating: "general",
-    "product:price:amount": String(PRICING.price),
+    "product:price:amount": String(HENNA.price),
     "product:price:currency": "INR",
     "product:availability": "in stock",
   },
 };
 
 export const viewport = {
-  themeColor: "#08231a",
+  themeColor: "#113b2c",
   width: "device-width",
   initialScale: 1,
 };
@@ -74,9 +93,9 @@ function jsonLd() {
         url: `${SITE}/`,
         logo: `${SITE}/uploads/divine-leaf-golden-poster.webp`,
         description:
-          "Divine Leaf is India's premium herbal hair colour brand — a category-defining clean beauty house redefining hair colouring as a luxurious wellness experience. Organic, chemical-free, made in India.",
+          "Divine Leaf is India's premium herbal hair colour brand — a category-defining clean beauty house redefining hair colouring as a luxurious wellness experience. Natural, chemical-free, made in India.",
         foundingDate: "2024",
-        sameAs: [SOCIALS.instagram.split("?")[0], SOCIALS.facebook, SOCIALS.youtube.split("?")[0]],
+        sameAs: [SOCIALS.instagram.split("?")[0], SOCIALS.facebook, SOCIALS.youtube.split("?")[0], "https://www.amazon.in/stores/DivineLeaf/page/C13962BE-4DCC-4565-9B2D-F1654143B871"],
         areaServed: { "@type": "Country", name: "India" },
         contactPoint: {
           "@type": "ContactPoint",
@@ -92,54 +111,24 @@ function jsonLd() {
         "@type": "WebSite",
         "@id": `${SITE}/#website`,
         url: `${SITE}/`,
-        name: "Divine Leaf — Organic Henna",
+        name: "Divine Leaf",
         publisher: { "@id": `${SITE}/#organization` },
         inLanguage: "en-IN",
       },
       {
-        "@type": "Product",
-        "@id": `${SITE}/#product`,
-        name: PRODUCT.name,
-        image: [
-          `${SITE}/uploads/divine-leaf-golden-poster.webp`,
-          `${SITE}/uploads/divine-leaf-poster-2.webp`,
-        ],
-        description:
-          "India's premium organic golden brown henna — a category-defining luxury herbal hair colour. Delivers a soft golden herbal glow (not harsh red-toned mehendi), deeply conditions and strengthens. Zero ammonia, zero peroxide, zero parabens. Suitable for all hair types.",
-        sku: "DL-HENNA-100G",
-        mpn: "DL-HENNA-100G",
-        category: "Hair Care > Hair Colour > Henna",
-        brand: { "@type": "Brand", name: "Divine Leaf" },
-        manufacturer: { "@id": `${SITE}/#organization` },
-        weight: { "@type": "QuantitativeValue", value: "100", unitCode: "GRM" },
-        additionalProperty: [
-          { "@type": "PropertyValue", name: "Organic", value: "Yes" },
-          { "@type": "PropertyValue", name: "Chemical Free", value: "No ammonia, peroxide, PPD or preservatives" },
-          { "@type": "PropertyValue", name: "Form", value: "Powder" },
-          { "@type": "PropertyValue", name: "Hair Type", value: "All hair types" },
-          { "@type": "PropertyValue", name: "Ingredients", value: "Henna leaves, amla, shikakai, brahmi, hibiscus, fenugreek seeds, aloe vera (dried and powdered)" },
-          { "@type": "PropertyValue", name: "Net Weight", value: "100 g" },
-        ],
-        offers: {
-          "@type": "Offer",
-          url: `${SITE}/#product`,
-          priceCurrency: "INR",
-          price: String(PRICING.price),
-          priceValidUntil: "2026-12-31",
-          availability: "https://schema.org/InStock",
-          itemCondition: "https://schema.org/NewCondition",
-          seller: { "@id": `${SITE}/#organization` },
-        },
+        "@type": "ItemList",
+        "@id": `${SITE}/#range`,
+        itemListElement: PRODUCTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/products/${p.id}`, name: p.name })),
       },
       {
         "@type": "HowTo",
         "@id": `${SITE}/#how-to`,
-        name: "How to Use Divine Leaf Organic Golden Henna",
+        name: "How to Use Divine Leaf Natural Golden Henna",
         description:
-          "Step-by-step guide to apply Divine Leaf Organic Golden Henna for a natural golden-brown colour and conditioning.",
+          "Step-by-step guide to apply Divine Leaf Natural Golden Henna for a natural golden-brown colour and conditioning.",
         totalTime: "PT6H",
         supply: [
-          { "@type": "HowToSupply", name: "Divine Leaf Organic Golden Henna" },
+          { "@type": "HowToSupply", name: "Divine Leaf Natural Golden Henna" },
           { "@type": "HowToSupply", name: "Warm water" },
         ],
         tool: [{ "@type": "HowToTool", name: "Mixing bowl" }],
@@ -153,32 +142,7 @@ function jsonLd() {
       {
         "@type": "FAQPage",
         "@id": `${SITE}/#faq`,
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "Is Divine Leaf Henna 100% natural and chemical-free?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Yes. Divine Leaf Organic Henna is 100% natural and chemical-free — zero ammonia, zero peroxide, zero PPD and zero preservatives. It is made from pure organic henna and herbs.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Does Divine Leaf Henna cover grey hair?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Yes. Divine Leaf Henna covers greys naturally with a rich golden-brown colour and conditions hair at the same time.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "How long does delivery take in India?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Orders are typically delivered within 2–7 business days across India. Free delivery on orders above ₹499.",
-            },
-          },
-        ],
+        mainEntity: CONTENT.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
     ],
   };
@@ -186,15 +150,9 @@ function jsonLd() {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${generalSans.variable} ${erode.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
-        <link rel="preload" as="image" href="/media/botanicals-poster.jpg" fetchPriority="high" />
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="preload" as="image" href="/media/botanicals-poster.webp" fetchPriority="high" />
         <link
           rel="icon"
           type="image/svg+xml"

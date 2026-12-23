@@ -9,9 +9,9 @@ export default function Ingredients() {
   const cur = items[active];
 
   return (
-    <section className="plants" id="ingredients" data-field="leaf" aria-labelledby="ingredients-title">
+    <section className="plants" id="ingredients" aria-labelledby="ingredients-title">
       <div className="plants-list">
-        <h2 id="ingredients-title" className="h2">Seven plants. Nothing else.</h2>
+        <h2 id="ingredients-title" className="h2">Seven plants in the henna, nothing else</h2>
         <ul>
           {items.map((it, i) => (
             <li key={it.n}>
@@ -29,7 +29,7 @@ export default function Ingredients() {
             </li>
           ))}
         </ul>
-        <p className="plants-foot">Dried, powdered and packed in India. Net weight 100g.</p>
+        <p className="plants-foot">Dried, powdered and packed in India. Net weight 50 g.</p>
       </div>
       <figure className="plants-pic">
         <img key={cur.img} src={cur.img} alt={cur.n} width="1200" height="1200" loading="lazy" decoding="async" />

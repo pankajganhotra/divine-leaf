@@ -2,8 +2,6 @@
 import { useMemo, useState } from "react";
 import { PRODUCT } from "@/lib/product";
 
-const FIELDS = ["leaf", "paste", "brown", "gold"];
-
 function addMinutes(hhmm, mins) {
   const [h, m] = hhmm.split(":").map(Number);
   const total = h * 60 + m + mins;
@@ -44,16 +42,14 @@ export default function Ritual() {
   const result = useMemo(() => plan(/^\d{2}:\d{2}$/.test(start) ? start : "10:00"), [start]);
 
   return (
-    <section className="ritual" id="ritual" data-field="bone" aria-labelledby="ritual-title">
+    <section className="ritual" id="ritual" aria-labelledby="ritual-title">
       <div className="ritual-stage">
-        <h2 id="ritual-title" className="h2 ritual-title">An afternoon, start to rinse</h2>
+        <h2 id="ritual-title" className="h2">Henna in an afternoon</h2>
         <ol className="ritual-steps">
-          {PRODUCT.ritual.map((s, i) => (
-            <li key={s.title} className={`step step-${i + 1}`}>
-              <div className={`step-tile f-${FIELDS[i]}`} aria-hidden="true">
-                <span className="step-time">{s.time}</span>
-              </div>
-              <h3 className="step-name">{s.title} <span className="sr-only">({s.time})</span></h3>
+          {PRODUCT.ritual.map((s) => (
+            <li key={s.title}>
+              <span className="step-time">{s.time}</span>
+              <h3 className="step-name">{s.title}</h3>
               <p className="step-desc">{s.desc}</p>
             </li>
           ))}

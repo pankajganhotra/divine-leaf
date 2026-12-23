@@ -1,15 +1,15 @@
 import { CONTACT } from "@/lib/product";
 
 const STRIP = [
-  { src: "/uploads/plants/henna-leaf.webp", alt: "Henna leaves", r: "r34" },
+  { src: "/uploads/plants/henna-leaf-480.webp", alt: "Henna leaves", r: "r34" },
   { src: "/uploads/divine-leaf-golden-poster.webp", alt: "Divine Leaf pack", r: "r11" },
-  { src: "/uploads/plants/amla.webp", alt: "Amla fruit", r: "r32" },
-  { src: "/uploads/plants/hibiscus.webp", alt: "Red hibiscus", r: "r34" },
-  { src: "/uploads/plants/henna-powder.webp", alt: "Henna powder", r: "r11" },
-  { src: "/uploads/plants/shikakai.webp", alt: "Shikakai pods", r: "r32" },
-  { src: "/uploads/plants/fenugreek.webp", alt: "Fenugreek seeds", r: "r11" },
-  { src: "/uploads/plants/brahmi.webp", alt: "Brahmi", r: "r32" },
-  { src: "/uploads/plants/aloe.webp", alt: "Aloe vera", r: "r34" },
+  { src: "/uploads/plants/amla-480.webp", alt: "Amla fruit", r: "r32" },
+  { src: "/uploads/plants/hibiscus-480.webp", alt: "Red hibiscus", r: "r34" },
+  { src: "/uploads/plants/henna-powder-480.webp", alt: "Henna powder", r: "r11" },
+  { src: "/uploads/plants/shikakai-480.webp", alt: "Shikakai pods", r: "r32" },
+  { src: "/uploads/plants/fenugreek-480.webp", alt: "Fenugreek seeds", r: "r11" },
+  { src: "/uploads/plants/brahmi-480.webp", alt: "Brahmi", r: "r32" },
+  { src: "/uploads/plants/aloe-480.webp", alt: "Aloe vera", r: "r34" },
 ];
 
 export default function Contact() {

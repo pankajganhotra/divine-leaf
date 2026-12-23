@@ -35,8 +35,8 @@ export async function POST(req) {
   let body;
   try { body = await req.json(); } catch { return NextResponse.json({ error: "Bad request." }, { status: 400 }); }
 
-  const q = quote(body?.qty);
-  if (!q) return NextResponse.json({ error: "Quantity must be between 1 and 20." }, { status: 400 });
+  const q = quote(body?.items);
+  if (!q) return NextResponse.json({ error: "Something in your bag is no longer available. Please add it again." }, { status: 400 });
 
   const { c, fields } = validate(body || {});
   if (Object.keys(fields).length) {

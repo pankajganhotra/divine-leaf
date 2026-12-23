@@ -22,7 +22,7 @@ export default function Footer() {
     <footer className="foot" data-field="emerald">
       <div className="foot-board">
         <div className="ft ft-state">
-          <p className="ft-big">Organic golden henna, ground and packed in India.</p>
+          <p className="ft-big">Herbal hair and skin care, ground and packed in India.</p>
           <p className="ft-small">© {year} Divine Leaf. For external use only.</p>
         </div>
         <nav className="ft ft-nav" aria-label="Footer">

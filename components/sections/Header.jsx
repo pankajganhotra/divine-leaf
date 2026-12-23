@@ -52,7 +52,7 @@ export default function Header({ totalCartQty, onOpenCart }) {
           type="button"
           className="bar-bag"
           onClick={onOpenCart}
-          aria-label={`Open bag, ${totalCartQty} ${totalCartQty === 1 ? "pack" : "packs"}`}
+          aria-label={`Open bag, ${totalCartQty} ${totalCartQty === 1 ? "item" : "items"}`}
         >
           Bag <span className="bar-bag-n">{totalCartQty}</span>
         </button>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getOrder, allowedNext, FULFILMENT_LABEL, PAYMENT_LABEL } from "@/lib/orders";
-import { PRODUCT } from "@/lib/product";
 import { updateOrderAction, reconcileAction } from "../../actions";
 import { TopBar, PayBadge, FulBadge, inr, istDate } from "../../ui";
 import CopyButton from "../../CopyButton";
@@ -76,7 +75,9 @@ export default async function OrderPage({ params, searchParams }) {
               <h2 id="items-h">In the box</h2>
               <table className="adm-lines">
                 <tbody>
-                  <tr><td>{PRODUCT.name}, 100g × <span className="num">{order.qty}</span></td><td className="r num">{inr(order.subtotal)}</td></tr>
+                  {order.items.map((i) => (
+                    <tr key={i.id}><td>{i.name}, {i.size} × <span className="num">{i.qty}</span></td><td className="r num">{inr(i.unit * i.qty)}</td></tr>
+                  ))}
                   <tr><td>Shipping</td><td className="r num">{order.shipping === 0 ? "Free" : inr(order.shipping)}</td></tr>
                   <tr className="adm-lines-total"><td>Total charged</td><td className="r num">{inr(order.total)}</td></tr>
                 </tbody>

@@ -1,27 +1,20 @@
 "use client";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import CartDrawer from "@/components/CartDrawer";
 import RazorpayModal from "@/components/RazorpayModal";
 import Header from "@/components/sections/Header";
 import Hero from "@/components/sections/Hero";
 import Difference from "@/components/sections/Difference";
+import Range from "@/components/sections/Range";
 import Product from "@/components/sections/Product";
 import Ritual from "@/components/sections/Ritual";
 import Benefits from "@/components/sections/Benefits";
 import Ingredients from "@/components/sections/Ingredients";
-import Pricing from "@/components/sections/Pricing";
 import Faq from "@/components/sections/Faq";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
-import { PRODUCT, PRICING } from "@/lib/product";
-
-const { price, oldPrice, shippingThreshold, shippingCost } = PRICING;
-
-export function totalsFor(qty) {
-  const subtotal = price * qty;
-  const shipping = subtotal >= shippingThreshold ? 0 : shippingCost;
-  return { subtotal, shipping, total: subtotal + shipping };
-}
+import { HENNA, productById } from "@/lib/catalogue";
+import { MAX_QTY, quote } from "@/lib/pricing";
 
 /* Staggered entrance for the parts of each section. Content is visible without JS
    and under reduced motion: the hidden start state only exists inside
@@ -49,77 +42,64 @@ function useReveal() {
 export default function Landing({ canPayOnline }) {
   const [cart, setCart] = useState([]);
   useEffect(() => {
-    try { setCart(JSON.parse(localStorage.getItem("dl_cart") || "[]")); } catch {}
+    try {
+      const saved = JSON.parse(localStorage.getItem("dl_cart") || "[]");
+      setCart(saved.filter((i) => quote([i]))); // drops products we no longer sell
+    } catch {}
   }, []);
   useEffect(() => {
     try { localStorage.setItem("dl_cart", JSON.stringify(cart)); } catch {}
   }, [cart]);
 
-  const [qty, setQty] = useState(1);
+  const [selected, setSelected] = useState(HENNA.id);
+  const select = (id) => {
+    setSelected(id);
+    document.getElementById("product").scrollIntoView();
+  };
+  /* Product pages link here as /?p=<id>#product */
+  useEffect(() => {
+    const id = new URLSearchParams(location.search).get("p");
+    if (productById(id)) setSelected(id);
+  }, []);
   const [cartOpen, setCartOpen] = useState(false);
   const [rzOpen, setRzOpen] = useState(false);
-  const [rzTotals, setRzTotals] = useState(null);
-  const [checkoutQty, setCheckoutQty] = useState(1);
-  const [toast, setToast] = useState({ show: false, msg: "" });
 
   useReveal();
 
   const totalCartQty = cart.reduce((s, i) => s + i.qty, 0);
 
-  const showToast = useCallback((msg) => {
-    setToast({ show: true, msg });
-    setTimeout(() => setToast((t) => ({ ...t, show: false })), 2600);
-  }, []);
-
-  const addToCart = (n = qty) => {
+  const addToCart = (id, n = 1) => {
     setCart((c) => {
-      const idx = c.findIndex((i) => i.id === PRODUCT.id);
-      if (idx >= 0) {
-        const next = [...c];
-        next[idx] = { ...next[idx], qty: Math.min(20, next[idx].qty + n) };
-        return next;
-      }
-      return [...c, { id: PRODUCT.id, qty: n }];
+      const has = c.some((i) => i.id === id);
+      return has
+        ? c.map((i) => (i.id === id ? { ...i, qty: Math.min(MAX_QTY, i.qty + n) } : i))
+        : [...c, { id, qty: n }];
     });
-    showToast(n === 1 ? "One pack added to your bag" : `${n} packs added to your bag`);
     setCartOpen(true);
   };
 
   const updateQty = (idx, newQty) => {
     if (newQty < 1) { removeItem(idx); return; }
-    setCart((c) => { const n = [...c]; n[idx] = { ...n[idx], qty: Math.min(20, newQty) }; return n; });
+    setCart((c) => { const n = [...c]; n[idx] = { ...n[idx], qty: Math.min(MAX_QTY, newQty) }; return n; });
   };
   const removeItem = (idx) => setCart((c) => c.filter((_, i) => i !== idx));
 
-  const openCheckout = (n) => {
-    setCheckoutQty(n);
-    setRzTotals(totalsFor(n));
-    setRzOpen(true);
-  };
-
-  const handleCheckout = () => { setCartOpen(false); openCheckout(totalCartQty); };
-  const buyNow = (n = qty) => { setCart([{ id: PRODUCT.id, qty: n }]); openCheckout(n); };
-  const handleSuccess = () => { setCart([]); };
+  const handleCheckout = () => { setCartOpen(false); setRzOpen(true); };
+  const handleSuccess = () => setCart([]);
+  const buyNow = (id, n) => { setCart([{ id, qty: n }]); setRzOpen(true); };
 
   return (
     <>
       <Header totalCartQty={totalCartQty} onOpenCart={() => setCartOpen(true)} />
 
       <main id="main">
-        <Hero onBuy={() => buyNow(1)} />
+        <Hero onBuy={() => buyNow(HENNA.id, 1)} />
         <Difference />
-        <Product
-          qty={qty}
-          setQty={setQty}
-          price={price}
-          oldPrice={oldPrice}
-          onBuyNow={() => buyNow(qty)}
-          onAddToCart={() => addToCart(qty)}
-        />
+        <Range onSelect={select} onAdd={addToCart} />
+        <Product key={selected} product={productById(selected)} onBuyNow={buyNow} onAddToCart={addToCart} />
         <Ritual />
         <Benefits />
         <Ingredients />
-        <Pricing onBuy={buyNow} totalsFor={totalsFor} />
         <Faq />
         <Contact />
       </main>
@@ -128,24 +108,21 @@ export default function Landing({ canPayOnline }) {
       <CartDrawer
         open={cartOpen}
         cart={cart}
-        price={price}
+        canPayOnline={canPayOnline}
         onClose={() => setCartOpen(false)}
         onUpdateQty={updateQty}
         onRemove={removeItem}
         onCheckout={handleCheckout}
       />
 
-      {rzOpen && rzTotals && (
+      {rzOpen && quote(cart) && (
         <RazorpayModal
           canPayOnline={canPayOnline}
-          totals={rzTotals}
-          qty={checkoutQty}
+          order={quote(cart)}
           onClose={() => setRzOpen(false)}
           onSuccess={handleSuccess}
         />
       )}
-
-      <div className={`toast ${toast.show ? "show" : ""}`} role="status" aria-live="polite">{toast.msg}</div>
     </>
   );
 }

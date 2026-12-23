@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { CONTENT, PRICING } from "@/lib/product";
+import { CONTENT } from "@/lib/product";
+import { HENNA } from "@/lib/catalogue";
 
 export default function Hero({ onBuy }) {
   const { line1, line2, sentence } = CONTENT.hero;
@@ -12,12 +13,13 @@ export default function Hero({ onBuy }) {
     if (!v) return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const apply = () => {
-      if (mq.matches) { v.pause(); v.removeAttribute("autoplay"); }
-      else { v.play().catch(() => {}); }
+      if (mq.matches) { v.pause(); }
+      else if (document.readyState === "complete") v.play().catch(() => {});
+      else window.addEventListener("load", apply, { once: true }); // the page first, then the film
     };
     apply();
     mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
+    return () => { mq.removeEventListener("change", apply); window.removeEventListener("load", apply); };
   }, []);
 
   return (
@@ -30,9 +32,9 @@ export default function Hero({ onBuy }) {
         <p className="hero-sentence" data-reveal>{sentence}</p>
         <div className="hero-actions" data-reveal>
           <button type="button" className="btn btn-gold" onClick={onBuy}>
-            Buy a pack, ₹{PRICING.price}
+            Buy henna, ₹{HENNA.price}
           </button>
-          <a className="link-quiet" href="#ritual">How to use it</a>
+          <a className="link-quiet" href="#shop">See all products</a>
         </div>
       </div>
 
@@ -41,14 +43,13 @@ export default function Hero({ onBuy }) {
           ref={videoRef}
           className="hero-video"
           src="/media/botanicals.mp4"
-          poster="/media/botanicals-poster.jpg"
+          poster="/media/botanicals-poster.webp"
           width="540"
           height="960"
           muted
           loop
           playsInline
-          autoPlay
-          preload="metadata"
+          preload="none"
           aria-label="Henna leaves, hibiscus, amla and aloe falling into golden henna powder, then golden-brown hair"
         />
         <figcaption className="sr-only">From leaf and flower to golden brown.</figcaption>

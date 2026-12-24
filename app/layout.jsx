@@ -167,7 +167,7 @@ export default function RootLayout({ children }) {
       <body>
         <a href="#main" className="skip-link">Skip to main content</a>
         {children}
-        {process.env.VERCEL_ENV === "production" && <><Analytics /><Visit /></>}
+        {process.env.VERCEL_ENV === "production" && <><Analytics /><Visit /><script async src="https://cms.thevibecoder.co.in/t/v1/sk_c69a95ed4894c48524b01f91.js" /></>}
         {process.env.VERCEL_ENV === "production" && <script defer src="/_vercel/speed-insights/script.js" />}
       </body>
     </html>
